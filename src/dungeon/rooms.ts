@@ -1,4 +1,4 @@
-import { engine, Entity } from '@dcl/sdk/ecs'
+import { engine, Entity, Transform, GltfContainer, ColliderLayer } from '@dcl/sdk/ecs'
 import { Placement, RoomId, ROOMS, QUADRANTS, Quadrant } from './types'
 import { spawnPlacements } from './spawner'
 import { createRoomLight } from './lights'
@@ -43,8 +43,28 @@ export function loadRoom(id: RoomId): RoomHandle {
   const existing = loaded.get(id)
   if (existing) return existing
 
-  const spawned = spawnPlacements(layoutByRoom.get(id) ?? [])
-  const entities = [...spawned.entities, createRoomLight(id)]
+  const placements = layoutByRoom.get(id) ?? []
+  const content = placements.filter((p) => !p.model.startsWith('shell/'))
+  const spawned = spawnPlacements(content)
+
+  const shell = engine.addEntity()
+  Transform.create(shell, {})
+  GltfContainer.create(shell, {
+    src: 'assets/Models/merged/' + id.replace('/', '_') + '.glb',
+    visibleMeshesCollisionMask: ColliderLayer.CL_PHYSICS,
+    invisibleMeshesCollisionMask: ColliderLayer.CL_NONE
+  })
+
+  const ceiling = engine.addEntity()
+  Transform.create(ceiling, {})
+  GltfContainer.create(ceiling, {
+    src: 'assets/Models/merged/' + id.replace('/', '_') + '_ceiling.glb',
+    visibleMeshesCollisionMask: ColliderLayer.CL_NONE,
+    invisibleMeshesCollisionMask: ColliderLayer.CL_NONE
+  })
+
+  const entities = [...spawned.entities, shell, ceiling, createRoomLight(id)]
+  const ceilings = [...spawned.ceilings, ceiling]
 
   // boss rooms get their treasure hoard (mosaic + heaps)
   const quadrantId = id.split('/')[0]
@@ -54,7 +74,7 @@ export function loadRoom(id: RoomId): RoomHandle {
     entities.push(...createBossHoard(quadrant, quadrantIndex))
   }
 
-  const handle: RoomHandle = { id, entities, ceilings: spawned.ceilings }
+  const handle: RoomHandle = { id, entities, ceilings }
 
   // the ghost patrols corridor <-> boss chamber; its system is room-scoped
   // so a later step can stop simulating unloaded rooms
