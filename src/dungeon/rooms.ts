@@ -93,6 +93,8 @@ export function loadRoom(id: RoomId): RoomHandle {
   }
 
   loaded.set(id, handle)
+  // ceilings of a freshly (re)loaded room must respect an active boom camera
+  applyRoomVisibility(handle)
   return handle
 }
 
