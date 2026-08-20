@@ -106,6 +106,10 @@ export function getLoadedRoom(id: RoomId): RoomHandle | undefined {
   return loaded.get(id)
 }
 
+export function getLoadedRooms(): RoomHandle[] {
+  return Array.from(loaded.values())
+}
+
 export function allRoomIds(): RoomId[] {
   return Object.keys(ROOMS) as RoomId[]
 }

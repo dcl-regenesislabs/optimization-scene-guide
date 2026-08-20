@@ -1,7 +1,7 @@
 import { engine, Transform } from '@dcl/sdk/ecs'
 import { RoomId, ROOMS } from './types'
 import { visibleFrom } from './room-graph'
-import { allRoomIds, getLoadedRoom, setRoomVisible } from './rooms'
+import { allRoomIds, getLoadedRoom, getLoadedRooms, loadRoom, setRoomVisible, unloadRoom } from './rooms'
 
 const INTERVAL = 0.25
 let accumulator = 0
@@ -38,6 +38,24 @@ export function cullingSystem(dt: number) {
   previousRoom = current
   const visible = visibleFrom(current)
 
+  // Load every room coming into view, unload islands left behind.
+  for (const id of visible) {
+    if (!getLoadedRoom(id)) {
+      console.log(`[streaming] load ${id}`)
+      loadRoom(id)
+    }
+  }
+
+  for (const handle of getLoadedRooms()) {
+    if (!visible.has(handle.id)) {
+      // The player always stands in the current room, which is in visible.
+      if (handle.id === current) continue
+      console.log(`[streaming] unload ${handle.id}`)
+      unloadRoom(handle)
+    }
+  }
+
+  // Honesty pass: keep the VisibilityComponent state aligned with the loaded set.
   for (const id of previousVisible) {
     if (!visible.has(id)) {
       const handle = getLoadedRoom(id)
@@ -57,6 +75,11 @@ export function cullingSystem(dt: number) {
       }
     }
   }
+
+  // Leak check: count resident rooms and the entities they own.
+  const loadedRooms = getLoadedRooms()
+  const entityCount = loadedRooms.reduce((sum, h) => sum + h.entities.length, 0)
+  console.log(`[streaming] room ${current}: ${loadedRooms.length} loaded, ${entityCount} entities`)
 
   previousVisible = visible
 }
