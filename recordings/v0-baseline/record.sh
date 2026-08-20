@@ -1,7 +1,7 @@
 #!/bin/bash
 source "$(dirname "$0")/../lib.sh"
 
-checkout_and_build step-0
+checkout_and_build main
 launch_phone
 
 shots "V0 — BASELINE (step-0): the unoptimized dungeon" "
