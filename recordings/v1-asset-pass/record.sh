@@ -1,7 +1,7 @@
 #!/bin/bash
 source "$(dirname "$0")/../lib.sh"
 
-checkout_and_build pr/05-hoard-palette
+checkout_and_build pr/1-asset-pass
 launch_phone
 
 shots "V1 — ASSET PASS (dedup + colliders + textures + palette)" "

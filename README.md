@@ -36,27 +36,20 @@ vectors every frame, and an unthrottled every-frame distance scan whose result i
 
 ## The steps
 
-Stacked PRs, one optimization technique each, on top of a clean room-scoped architecture.
-Every PR body explains the technique; every PR appends its row to the measurement tables in
-`docs/steps/`. Four demo videos are recorded at the marked checkpoints (V0–V3).
+Three stacked PRs on top of the baseline, one per demo video — each PR carries one commit
+per technique, and each technique has its own writeup in `docs/steps/`.
 
-| PR | Branch | Technique | Video |
+| PR | Branch | Techniques (one commit each) | Video |
 |---|---|---|---|
 | 0 | `step-0` (main) | the unoptimized dungeon, measured | **V0 — before** |
-| 1 | `pr/01-room-architecture` | room-scoped loaders & systems — pure refactor, zero perf change, anti-patterns preserved | — |
-| 2 | `pr/02-dedup-glbs` | deduplicate GLB assets — many byte-identical files → one shared `.glb` per model | **V1** |
-| 3 | `pr/03-colliders` | right-size colliders — per-role collision masks; no colliders on decoration | **V1** |
-| 4 | `pr/04-asset-optimize` | gltf-transform resize/weld/quantize/dedup on models & textures | **V1** |
-| 5 | `pr/05-hoard-palette` | hoard material palette — 624 unique materials → ~6 shared | **V1** |
-| 6 | `pr/06-merge-shells` | merge the 2,520 architecture tiles into one GLB per room | **V2** |
-| 7 | `pr/07-per-frame` | fix per-frame waste — hoisted allocations, throttled systems | **V2** |
-| 8 | `pr/08-visibility-culling` | room-based visibility culling via `VisibilityComponent` | **V2** |
-| 9 | `pr/09-room-streaming` | load/unload rooms on demand — `TriggerArea` doorways as portals | **V3** |
-| 10 | `pr/10-results` | final before/after table | **V3 — after** |
+| 1 | `pr/1-asset-pass` | room-scoped loaders (refactor, zero perf change) · dedup GLBs (179→44 files) · per-role colliders · gltf-transform optimize (textures ≤1024², weld, dedup) · hoard material palette (624→13 materials) | **V1** |
+| 2 | `pr/2-geometry-culling` | merge 2,520 architecture tiles into one GLB per room · per-frame waste (hoisted allocations, throttled scans) · room-based visibility culling (2-hop adjacency, the engine never occlusion-culls) | **V2** |
+| 3 | `pr/3-streaming-results` | rooms load/unload on demand (doorways as portals, initial load 36→~9 rooms) · final results tables | **V3 — after** |
 
 Measurements are taken the same way every step — see `docs/MEASURING.md`. Asset damage is
 tracked by `npm run assets:report` → `docs/asset-report.md`; the diff of that file per commit is
-the evidence.
+the evidence. Demo videos are recorded manually on device with the stats panel visible —
+see `recordings/`.
 
 ## Asset pipeline
 

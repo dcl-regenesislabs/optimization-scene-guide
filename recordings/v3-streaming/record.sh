@@ -1,7 +1,7 @@
 #!/bin/bash
 source "$(dirname "$0")/../lib.sh"
 
-checkout_and_build pr/10-results
+checkout_and_build pr/3-streaming-results
 launch_phone
 
 shots "V3 — STREAMING (rooms load/unload on demand) + FINAL" "

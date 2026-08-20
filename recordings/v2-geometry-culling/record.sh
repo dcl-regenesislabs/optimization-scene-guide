@@ -1,7 +1,7 @@
 #!/bin/bash
 source "$(dirname "$0")/../lib.sh"
 
-checkout_and_build pr/08-visibility-culling
+checkout_and_build pr/2-geometry-culling
 launch_phone
 
 shots "V2 — GEOMETRY + CULLING (merge shells + per-frame + visibility)" "
