@@ -3,18 +3,16 @@ import { Vector3, Quaternion, Color3, Color4 } from '@dcl/sdk/math'
 import { Quadrant, FLOOR_Y } from './types'
 
 /**
- * Anti-pattern #6 — material spam.
+ * Material palette — the fix for anti-pattern #6 (material spam).
  *
- * Every throne room gets a glowing trophy mosaic on the wall behind the throne
- * and two treasure heaps beside the dais, built from plain cubes — and EVERY
- * cube authors its own PBR material (unique albedo + metallic + roughness +
- * emissive), so no two entities can ever share render state: 156 cubes per
- * throne room × 4 wings = 624 unique materials from one decorative feature.
- * The 64-parcel guideline is ~120 materials for the WHOLE scene; a shared
- * palette of ~6 materials would look identical.
+ * Was: every cube authored its own PBR material (unique albedo/metallic/
+ * roughness/emissive) — 624 unique materials scene-wide from one decorative
+ * feature, so no two entities could share render state.
  *
- * In the spirit of anti-pattern #2, each cube also gets a physics + pointer
- * collider it has no use for (the mosaic tiles float 3+ m overhead).
+ * Now: every cube picks from a module-level palette of 13 shared materials
+ * (8 mosaic bands + gold + 4 gems). SDK7 has no vertex-color API for
+ * primitives, so palette-sharing is the way to recolor one mesh. The look
+ * is the same rainbow mosaic + gold heaps; the material count collapses.
  */
 
 // mosaic: a COLS×ROWS grid of flat glowing tiles on the back wall, above the
@@ -75,6 +73,33 @@ interface CubeMaterial {
   roughness: number
 }
 
+// 8 rainbow bands for the mosaic, gold for the heaps, 4 glowing gems.
+// Module-level on purpose: one instance per material for the WHOLE scene.
+const MOSAIC_PALETTE: CubeMaterial[] = Array.from({ length: 8 }, (_, i) => {
+  const c = hsv(i / 8, 0.85, 0.9)
+  return {
+    albedoColor: Color4.create(c.r, c.g, c.b, 1),
+    emissiveColor: Color3.create(c.r, c.g, c.b),
+    emissiveIntensity: 2,
+    metallic: 0.2,
+    roughness: 0.4
+  }
+})
+
+const GEM_PALETTE: CubeMaterial[] = [0, 0.33, 0.6, 0.8].map((hue) => {
+  const c = hsv(hue, 0.9, 1)
+  return {
+    albedoColor: Color4.create(c.r, c.g, c.b, 1),
+    emissiveColor: Color3.create(c.r, c.g, c.b),
+    emissiveIntensity: 2,
+    metallic: 0.4,
+    roughness: 0.1
+  }
+})
+
+const gold = hsv(0.11, 0.85, 0.9)
+const GOLD: CubeMaterial = { albedoColor: Color4.create(gold.r, gold.g, gold.b, 1), metallic: 1, roughness: 0.2 }
+
 function cube(position: Vector3, scale: Vector3, rotationY: number, material: CubeMaterial): Entity {
   const e = engine.addEntity()
   Transform.create(e, { position, scale, rotation: Quaternion.fromEulerDegrees(0, rotationY, 0) })
@@ -94,19 +119,12 @@ export function createBossHoard(q: Quadrant, quadrantIndex: number): Entity[] {
   for (let row = 0; row < MOSAIC_ROWS; row++) {
     for (let col = 0; col < MOSAIC_COLS; col++) {
       const hue = (col / MOSAIC_COLS + row * 0.13 + rand() * 0.06) % 1
-      const c = hsv(hue, 0.7 + rand() * 0.25, 0.9)
       entities.push(
         cube(
           Vector3.create(q.dx + MOSAIC_ORIGIN_X + col * MOSAIC_STEP, MOSAIC_BASE_Y + row * MOSAIC_STEP, q.dz + MOSAIC_Z),
           Vector3.create(0.85, 0.85, 0.2),
           0,
-          {
-            albedoColor: Color4.create(c.r, c.g, c.b, 1),
-            emissiveColor: Color3.create(c.r, c.g, c.b),
-            emissiveIntensity: 1.5 + rand() * 2.5,
-            metallic: rand() * 0.5,
-            roughness: 0.2 + rand() * 0.5
-          }
+          MOSAIC_PALETTE[Math.floor(hue * MOSAIC_PALETTE.length) % MOSAIC_PALETTE.length]
         )
       )
     }
@@ -119,7 +137,6 @@ export function createBossHoard(q: Quadrant, quadrantIndex: number): Entity[] {
       for (let ix = 0; ix < count; ix++) {
         for (let iz = 0; iz < count; iz++) {
           const gem = rand() < 0.12
-          const c = gem ? hsv(rand(), 0.9, 1) : hsv(0.09 + rand() * 0.05, 0.75 + rand() * 0.2, 0.75 + rand() * 0.25)
           const size = 0.55 + rand() * 0.25
           entities.push(
             cube(
@@ -130,13 +147,7 @@ export function createBossHoard(q: Quadrant, quadrantIndex: number): Entity[] {
               ),
               Vector3.create(size, size, size),
               rand() * 90,
-              {
-                albedoColor: Color4.create(c.r, c.g, c.b, 1),
-                emissiveColor: gem ? Color3.create(c.r, c.g, c.b) : undefined,
-                emissiveIntensity: gem ? 1.5 + rand() * 1.5 : undefined,
-                metallic: gem ? 0.4 : 1,
-                roughness: gem ? 0.1 : 0.05 + rand() * 0.3
-              }
+              gem ? GEM_PALETTE[Math.floor(rand() * GEM_PALETTE.length)] : GOLD
             )
           )
         }
