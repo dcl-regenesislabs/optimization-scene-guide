@@ -1,14 +1,6 @@
-import {
-  engine,
-  Entity,
-  Transform,
-  VirtualCamera,
-  MainCamera,
-  VisibilityComponent,
-  CameraModeArea,
-  CameraType
-} from '@dcl/sdk/ecs'
+import { engine, Entity, Transform, VirtualCamera, MainCamera, CameraModeArea, CameraType } from '@dcl/sdk/ecs'
 import { Vector3, Quaternion } from '@dcl/sdk/math'
+import { applyRoomVisibility, allRoomIds, getLoadedRoom } from './rooms'
 
 /**
  * View selector:
@@ -38,11 +30,6 @@ let mode: ViewMode = 'third'
 let cameraDistance = DEFAULT_DIST
 let camEntity: Entity | null = null
 let modeAreaEntity: Entity | null = null
-let ceilings: Entity[] = []
-
-export function initViewMode(ceilingEntities: Entity[]) {
-  ceilings = ceilingEntities
-}
 
 export function getViewMode() {
   return mode
@@ -84,10 +71,13 @@ function boom(): { offset: Vector3; rotation: Quaternion } | null {
 
 export function setViewMode(next: ViewMode) {
   mode = next
-  const boomCam = usesBoomCamera()
 
-  // ceilings only get in the way of the overhead cameras
-  for (const entity of ceilings) VisibilityComponent.createOrReplace(entity, { visible: !boomCam })
+  // Re-apply room visibility so ceilings follow the combined
+  // roomVisible && !boomCamera rule after a mode change.
+  for (const id of allRoomIds()) {
+    const handle = getLoadedRoom(id)
+    if (handle) applyRoomVisibility(handle)
+  }
 
   // forced player-camera modes. The explorer's camera-mode detector is
   // event-driven (physics area enter/exit) and the renderer updates the mode
@@ -108,7 +98,7 @@ export function setViewMode(next: ViewMode) {
   }
 
   // boom camera modes
-  if (boomCam) {
+  if (usesBoomCamera()) {
     if (!camEntity) {
       camEntity = engine.addEntity()
       Transform.create(camEntity, { position: Vector3.create(32, 20, 32) })

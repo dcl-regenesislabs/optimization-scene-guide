@@ -1,10 +1,10 @@
-import { engine, Entity } from '@dcl/sdk/ecs'
+import { engine } from '@dcl/sdk/ecs'
 
 import { DUNGEON_LAYOUT } from './dungeon/layout'
 import { indexLayout, loadRoom, allRoomIds } from './dungeon/rooms'
-import { ambientSystem } from './dungeon/ambient'
+import { cullingSystem } from './dungeon/culling'
 import { createAutoDoors, doorSystem } from './dungeon/doors'
-import { initViewMode, boomFollowSystem } from './dungeon/view-mode'
+import { boomFollowSystem } from './dungeon/view-mode'
 import { setupUi } from './ui'
 
 export function main() {
@@ -14,17 +14,14 @@ export function main() {
   // later steps drive *when* each room loads.
   indexLayout(DUNGEON_LAYOUT)
 
-  const ceilings: Entity[] = []
   for (const roomId of allRoomIds()) {
-    ceilings.push(...loadRoom(roomId).ceilings)
+    loadRoom(roomId)
   }
 
   createAutoDoors(DUNGEON_LAYOUT)
   engine.addSystem(doorSystem)
 
-  engine.addSystem(ambientSystem)
-
-  initViewMode(ceilings)
+  engine.addSystem(cullingSystem)
   engine.addSystem(boomFollowSystem)
 
   setupUi()

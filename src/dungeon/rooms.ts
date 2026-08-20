@@ -1,9 +1,10 @@
-import { engine, Entity, Transform, GltfContainer, ColliderLayer } from '@dcl/sdk/ecs'
+import { engine, Entity, Transform, GltfContainer, ColliderLayer, VisibilityComponent } from '@dcl/sdk/ecs'
 import { Placement, RoomId, ROOMS, QUADRANTS, Quadrant } from './types'
 import { spawnPlacements } from './spawner'
 import { createRoomLight } from './lights'
 import { createBossHoard } from './hoard'
 import { createGhostSystem } from './ghost'
+import { usesBoomCamera } from './view-mode'
 
 /**
  * Room registry — the load unit of the dungeon.
@@ -18,12 +19,16 @@ import { createGhostSystem } from './ghost'
 
 export interface RoomHandle {
   id: RoomId
-  /** every entity this room spawned (placements, light, hoard cubes) */
+  /** every entity this room spawned (placements, shell, ceiling, hoard, light) */
   entities: Entity[]
+  /** renderable entities only (everything except the light) */
+  renderables: Entity[]
   /** ceiling tile models (the overhead view modes hide these) */
   ceilings: Entity[]
   /** the ghost patrol system, if this room has a ghost (boss rooms) */
   ghostSystem?: (dt: number) => void
+  /** current culling visibility; the view-mode ceiling toggle is layered on top */
+  visible: boolean
 }
 
 const layoutByRoom = new Map<RoomId, Placement[]>()
@@ -63,18 +68,22 @@ export function loadRoom(id: RoomId): RoomHandle {
     invisibleMeshesCollisionMask: ColliderLayer.CL_NONE
   })
 
-  const entities = [...spawned.entities, shell, ceiling, createRoomLight(id)]
-  const ceilings = [...spawned.ceilings, ceiling]
+  const light = createRoomLight(id)
+
+  const renderables: Entity[] = [...spawned.entities, shell, ceiling]
+  const entities: Entity[] = [...renderables, light]
 
   // boss rooms get their treasure hoard (mosaic + heaps)
-  const quadrantId = id.split('/')[0]
   if (id.endsWith('/boss')) {
+    const quadrantId = id.split('/')[0] as Quadrant['id']
     const quadrantIndex = QUADRANTS.findIndex((q) => q.id === quadrantId)
     const quadrant: Quadrant = QUADRANTS[quadrantIndex]
-    entities.push(...createBossHoard(quadrant, quadrantIndex))
+    const hoard = createBossHoard(quadrant, quadrantIndex)
+    renderables.push(...hoard)
+    entities.push(...hoard)
   }
 
-  const handle: RoomHandle = { id, entities, ceilings }
+  const handle: RoomHandle = { id, entities, renderables, ceilings: [...spawned.ceilings, ceiling], visible: true }
 
   // the ghost patrols corridor <-> boss chamber; its system is room-scoped
   // so a later step can stop simulating unloaded rooms
@@ -99,4 +108,24 @@ export function getLoadedRoom(id: RoomId): RoomHandle | undefined {
 
 export function allRoomIds(): RoomId[] {
   return Object.keys(ROOMS) as RoomId[]
+}
+
+export function setRoomVisible(handle: RoomHandle, visible: boolean) {
+  if (handle.visible === visible) return
+  handle.visible = visible
+  applyRoomVisibility(handle)
+}
+
+/** Apply the combined room-visible + boom-camera ceiling rule. */
+export function applyRoomVisibility(handle: RoomHandle) {
+  const showCeilings = handle.visible && !usesBoomCamera()
+  const ceilingSet = new Set(handle.ceilings)
+  for (const entity of handle.renderables) {
+    const shouldShow = ceilingSet.has(entity) ? showCeilings : handle.visible
+    if (shouldShow) {
+      if (VisibilityComponent.has(entity)) VisibilityComponent.deleteFrom(entity)
+    } else {
+      VisibilityComponent.createOrReplace(entity, { visible: false })
+    }
+  }
 }
