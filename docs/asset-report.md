@@ -8,11 +8,11 @@ the scene places many entities per file, so rendered totals are higher still.
 | Metric | Value |
 | --- | --- |
 | GLB files | 44 |
-| Total size on disk | 82 (limit 300) MB |
+| Total size on disk | 49 (limit 300) MB |
 | Triangles (one instance per file) | 319,104 (limit 640,000) |
 | Materials | 110 (limit 120) |
-| Texture images | **105** ⚠️ (limit 60) |
-| Estimated GPU texture memory | 1006.1 MB |
+| Texture images | **89** ⚠️ (limit 60) |
+| Estimated GPU texture memory | 471.8 MB |
 
 ## Duplicate files (engine caches per src path — every copy is a separate download, decode and GPU upload)
 
@@ -22,47 +22,47 @@ the scene places many entities per file, so rendered totals are higher still.
 
 | file | size | meshes | tris | verts | mats | textures | max res | GPU tex | anims |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| creatures/ghost.glb | 0.8 MB | 2 | 4,184 | 12,552 | 2 | **2 (1 unique)** | 1024 | 10.6 MB | 1 |
-| creatures/king.glb | 3.1 MB | 3 | 12,308 | 36,924 | 2 | 2 | 2048 | 42.6 MB | 4 |
-| creatures/skeleton.glb | 1.3 MB | 1 | 4,075 | 12,225 | 1 | **2 (1 unique)** | 1024 | 10.6 MB | 1 |
-| creatures/skeleton_hands.glb | 3.3 MB | 1 | 18,752 | 56,256 | 2 | **2 (1 unique)** | 1024 | 10.6 MB | 5 |
-| furniture/bookshelf_01.glb | 0.5 MB | 2 | 790 | 2,370 | 1 | 3 | 1024 | 16.0 MB |  |
-| furniture/carpet_01.glb | 0.5 MB | 2 | 24 | 72 | 1 | 1 | 1300 | 5.9 MB |  |
-| furniture/chair_01.glb | 2.0 MB | 2 | 592 | 1,776 | 2 | 2 | 2048 | 42.6 MB |  |
-| furniture/fireplace_01.glb | 0.3 MB | 1 | 578 | 1,734 | 1 | 1 | 2048 | 21.3 MB |  |
-| furniture/globe.glb | 0.1 MB | 1 | 100 | 300 | 1 | 1 | 1024 | 5.3 MB |  |
-| furniture/study_desk_01.glb | 7.3 MB | 14 | 16,045 | 48,135 | 14 | 10 | 1024 | 53.2 MB |  |
-| furniture/tavern_tables.glb | 0.5 MB | 1 | 2,740 | 8,220 | 1 | 1 | 2048 | 21.3 MB |  |
-| furniture/weapon_rack_01.glb | 0.2 MB | 2 | 274 | 822 | 1 | 1 | 1024 | 5.3 MB |  |
-| fx/brazier_flame_01.glb | 0.3 MB | 1 | 216 | 648 | 1 | 2 | 1024 | 10.6 MB | 1 |
-| props/anvil.glb | 0.1 MB | 2 | 322 | 966 | 2 | 1 | 1024 | 5.3 MB |  |
-| props/armor_pickup.glb | 0.2 MB | 1 | 516 | 1,548 | 1 | 1 | 1024 | 5.3 MB | 1 |
-| props/barrel_01.glb | 0.4 MB | 2 | 2,880 | 8,640 | 1 | 1 | 1024 | 5.3 MB |  |
-| props/bones_skull_01.glb | 0.1 MB | 2 | 196 | 588 | 2 | 1 | 1024 | 5.3 MB |  |
-| props/cage_01.glb | 1.8 MB | 1 | 928 | 2,784 | 1 | 2 | 2048 | 42.6 MB | 1 |
-| props/chest_01.glb | 0.7 MB | 2 | 2,274 | 6,822 | 1 | 1 | 2048 | 21.3 MB | 2 |
-| props/crate_01.glb | 0.2 MB | 2 | 488 | 1,464 | 2 | 1 | 1024 | 5.3 MB |  |
-| props/crate_long_01.glb | 0.1 MB | 2 | 216 | 648 | 2 | 1 | 1024 | 5.3 MB |  |
-| props/crypt_a.glb | 0.4 MB | 4 | 995 | 2,985 | 4 | **3 (2 unique)** | 1024 | 16.0 MB | 1 |
-| props/crypt_b.glb | 0.4 MB | 4 | 2,152 | 6,456 | 2 | 1 | 1024 | 5.3 MB | 1 |
-| props/crypt_c.glb | 0.5 MB | 3 | 670 | 2,010 | 4 | **4 (2 unique)** | 1024 | 21.3 MB | 1 |
-| props/dungeon_clutter.glb | 34.5 MB | 2 | 112,958 | 338,874 | 24 | 24 | 4096 | 207.5 MB |  |
-| props/french_grave.glb | 0.7 MB | 5 | 1,281 | 3,843 | 5 | **4 (3 unique)** | 1024 | 21.3 MB | 2 |
-| props/glow_skull_01.glb | 0.3 MB | 3 | 302 | 906 | 2 | 2 | 1024 | 10.6 MB | 1 |
-| props/knight_statue_01.glb | 0.7 MB | 2 | 3,792 | 11,376 | 1 | 1 | 2048 | 21.3 MB | 2 |
-| props/pirate_chest.glb | 0.2 MB | 4 | 580 | 1,740 | 1 | 1 | 1024 | 5.3 MB | 3 |
-| props/shield_01.glb | 0.4 MB | 2 | 298 | 894 | 3 | **5 (1 unique)** | 1024 | 26.6 MB | 2 |
-| props/statue_01.glb | 0.4 MB | 2 | 1,803 | 5,409 | 3 | **3 (1 unique)** | 1024 | 16.0 MB |  |
-| props/sword_01.glb | 0.2 MB | 1 | 76 | 228 | 2 | **2 (1 unique)** | 1024 | 10.6 MB |  |
-| props/tombs.glb | 16.2 MB | 3 | 119,393 | 358,179 | 3 | 2 | 4096 | 170.2 MB |  |
-| props/torch_01.glb | 0.4 MB | 2 | 232 | 696 | 2 | **3 (1 unique)** | 1024 | 16.0 MB | 1 |
-| props/wall_flag_01.glb | 0.8 MB | 2 | 200 | 600 | 1 | 1 | 1024 | 5.3 MB | 1 |
-| shell/arch_01.glb | 0.1 MB | 1 | 724 | 2,172 | 1 | 1 | 1024 | 5.3 MB |  |
-| shell/door_01.glb | 0.1 MB | 1 | 620 | 1,860 | 1 | 1 | 1024 | 5.3 MB |  |
-| shell/doorway_open_01.glb | 0.2 MB | 2 | 448 | 1,344 | 1 | 1 | 1024 | 5.3 MB |  |
-| shell/floor_stone_01.glb | 0.0 MB | 1 | 188 | 564 | 1 | 1 | 1024 | 5.3 MB |  |
-| shell/floor_wood_01.glb | 0.0 MB | 1 | 272 | 816 | 1 | 1 | 1024 | 5.3 MB |  |
-| shell/wall_01.glb | 0.1 MB | 1 | 494 | 1,482 | 1 | 1 | 1024 | 5.3 MB |  |
-| structure/cell_door_01.glb | 0.3 MB | 2 | 224 | 672 | 1 | 1 | 2048 | 21.3 MB | 3 |
-| structure/library_door.glb | 1.5 MB | 1 | 2,306 | 6,918 | 2 | 2 | 2048 | 42.6 MB |  |
-| structure/pillar_01.glb | 0.1 MB | 2 | 598 | 1,794 | 2 | 1 | 1024 | 5.3 MB |  |
+| creatures/ghost.glb | 0.3 MB | 2 | 4,184 | 3,538 | 2 | 1 | 1024 | 5.3 MB | 1 |
+| creatures/king.glb | 1.1 MB | 3 | 12,308 | 9,332 | 2 | 2 | 1024 | 10.6 MB | 4 |
+| creatures/skeleton.glb | 1.1 MB | 1 | 4,075 | 10,370 | 1 | 1 | 1024 | 5.3 MB | 1 |
+| creatures/skeleton_hands.glb | 0.9 MB | 1 | 18,752 | 11,064 | 2 | 1 | 1024 | 5.3 MB | 5 |
+| furniture/bookshelf_01.glb | 0.2 MB | 2 | 790 | 528 | 1 | 3 | 1024 | 16.0 MB |  |
+| furniture/carpet_01.glb | 0.3 MB | 2 | 24 | 48 | 1 | 1 | 1024 | 3.7 MB |  |
+| furniture/chair_01.glb | 0.4 MB | 2 | 592 | 492 | 2 | 2 | 1024 | 10.6 MB |  |
+| furniture/fireplace_01.glb | 0.1 MB | 1 | 578 | 1,596 | 1 | 1 | 1024 | 5.3 MB |  |
+| furniture/globe.glb | 0.1 MB | 1 | 100 | 280 | 1 | 1 | 1024 | 5.3 MB |  |
+| furniture/study_desk_01.glb | 7.4 MB | 14 | 16,045 | 9,028 | 14 | 10 | 1024 | 53.2 MB |  |
+| furniture/tavern_tables.glb | 0.3 MB | 1 | 2,740 | 5,560 | 1 | 1 | 1024 | 5.3 MB |  |
+| furniture/weapon_rack_01.glb | 0.1 MB | 2 | 274 | 338 | 1 | 1 | 1024 | 5.3 MB |  |
+| fx/brazier_flame_01.glb | 0.2 MB | 1 | 216 | 632 | 1 | 2 | 1024 | 10.6 MB | 1 |
+| props/anvil.glb | 0.1 MB | 2 | 322 | 610 | 2 | 1 | 1024 | 5.3 MB |  |
+| props/armor_pickup.glb | 0.1 MB | 1 | 516 | 416 | 1 | 1 | 1024 | 5.3 MB | 1 |
+| props/barrel_01.glb | 0.1 MB | 2 | 2,880 | 2,356 | 1 | 1 | 1024 | 5.3 MB |  |
+| props/bones_skull_01.glb | 0.1 MB | 2 | 196 | 424 | 2 | 1 | 1024 | 5.3 MB |  |
+| props/cage_01.glb | 0.4 MB | 1 | 928 | 1,108 | 1 | 2 | 1024 | 10.6 MB | 1 |
+| props/chest_01.glb | 0.3 MB | 2 | 2,274 | 4,222 | 1 | 1 | 1024 | 5.3 MB | 2 |
+| props/crate_01.glb | 0.1 MB | 2 | 488 | 864 | 2 | 1 | 1024 | 5.3 MB |  |
+| props/crate_long_01.glb | 0.1 MB | 2 | 216 | 432 | 2 | 1 | 1024 | 5.3 MB |  |
+| props/crypt_a.glb | 0.2 MB | 4 | 995 | 1,095 | 4 | 2 | 1024 | 10.6 MB | 1 |
+| props/crypt_b.glb | 0.2 MB | 4 | 2,152 | 2,951 | 2 | 1 | 1024 | 5.3 MB | 1 |
+| props/crypt_c.glb | 0.2 MB | 3 | 670 | 1,071 | 4 | 2 | 1024 | 10.6 MB | 1 |
+| props/dungeon_clutter.glb | 24.8 MB | 2 | 112,958 | 117,964 | 24 | 24 | 1024 | 127.7 MB |  |
+| props/french_grave.glb | 0.5 MB | 5 | 1,281 | 1,761 | 5 | 3 | 1024 | 16.0 MB | 2 |
+| props/glow_skull_01.glb | 0.1 MB | 3 | 302 | 668 | 2 | 2 | 1024 | 10.6 MB | 1 |
+| props/knight_statue_01.glb | 0.2 MB | 2 | 3,792 | 2,894 | 1 | 1 | 1024 | 5.3 MB | 2 |
+| props/pirate_chest.glb | 0.1 MB | 4 | 580 | 1,124 | 1 | 1 | 1024 | 5.3 MB | 3 |
+| props/shield_01.glb | 0.1 MB | 2 | 298 | 492 | 3 | 1 | 1024 | 5.3 MB | 2 |
+| props/statue_01.glb | 0.2 MB | 2 | 1,803 | 5,349 | 3 | 1 | 1024 | 5.3 MB |  |
+| props/sword_01.glb | 0.1 MB | 1 | 76 | 129 | 2 | 1 | 1024 | 5.3 MB |  |
+| props/tombs.glb | 6.8 MB | 3 | 119,393 | 161,341 | 3 | 2 | 1024 | 10.6 MB |  |
+| props/torch_01.glb | 0.1 MB | 2 | 232 | 531 | 2 | 1 | 1024 | 5.3 MB | 1 |
+| props/wall_flag_01.glb | 0.7 MB | 2 | 200 | 132 | 1 | 1 | 1024 | 5.3 MB | 1 |
+| shell/arch_01.glb | 0.1 MB | 1 | 724 | 1,449 | 1 | 1 | 1024 | 5.3 MB |  |
+| shell/door_01.glb | 0.1 MB | 1 | 620 | 638 | 1 | 1 | 1024 | 5.3 MB |  |
+| shell/doorway_open_01.glb | 0.1 MB | 1 | 448 | 798 | 1 | 1 | 1024 | 5.3 MB |  |
+| shell/floor_stone_01.glb | 0.1 MB | 1 | 188 | 275 | 1 | 1 | 1024 | 5.3 MB |  |
+| shell/floor_wood_01.glb | 0.1 MB | 1 | 272 | 528 | 1 | 1 | 1024 | 5.3 MB |  |
+| shell/wall_01.glb | 0.1 MB | 1 | 494 | 1,010 | 1 | 1 | 1024 | 5.3 MB |  |
+| structure/cell_door_01.glb | 0.1 MB | 2 | 224 | 460 | 1 | 1 | 1024 | 5.3 MB | 3 |
+| structure/library_door.glb | 0.4 MB | 1 | 2,306 | 4,578 | 2 | 2 | 1024 | 10.6 MB |  |
+| structure/pillar_01.glb | 0.1 MB | 2 | 598 | 1,606 | 2 | 1 | 1024 | 5.3 MB |  |
