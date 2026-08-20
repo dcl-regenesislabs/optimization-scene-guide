@@ -1,30 +1,39 @@
 import { engine, Transform, GltfContainer } from '@dcl/sdk/ecs'
-import { Vector3 } from '@dcl/sdk/math'
 
 /**
- * "Ambient debug scan" — deliberately wasteful (fixed in the code-hygiene
- * commit, then refactored into the room-culling system):
+ * "Ambient debug scan" — lesson: throttle work that doesn't need per-frame
+ * precision, and do distance checks with raw component math instead of
+ * allocating temporary vectors.
  *
- *  - runs EVERY frame with no throttling,
- *  - walks every dungeon entity and computes its distance to the player,
- *  - allocates fresh vectors on each iteration,
- *  - and the result is never used for anything.
+ * Runs every 0.5 s, walks every dungeon entity with Transform + GltfContainer,
+ * counts how many are within 12 m of the player using squared distance, and
+ * exports the result as `nearbyEntityCount`. A later step removes the scan.
  */
 export let nearbyEntityCount = 0
 
-export function ambientSystem() {
+const SCAN_INTERVAL = 0.5
+let accumulator = 0
+
+export function ambientSystem(dt: number) {
+  accumulator += dt
+  if (accumulator < SCAN_INTERVAL) return
+  accumulator = 0
+
   const playerTransform = Transform.getOrNull(engine.PlayerEntity)
   if (!playerTransform) return
+
+  const px = playerTransform.position.x
+  const py = playerTransform.position.y
+  const pz = playerTransform.position.z
+  const rangeSq = 12 * 12
 
   let count = 0
   for (const [entity] of engine.getEntitiesWith(Transform, GltfContainer)) {
     const position = Transform.get(entity).position
-    const playerPosition = Vector3.create(
-      playerTransform.position.x,
-      playerTransform.position.y,
-      playerTransform.position.z
-    )
-    if (Vector3.distance(playerPosition, position) < 12) count++
+    const dx = position.x - px
+    const dy = position.y - py
+    const dz = position.z - pz
+    if (dx * dx + dy * dy + dz * dz < rangeSq) count++
   }
   nearbyEntityCount = count
 }

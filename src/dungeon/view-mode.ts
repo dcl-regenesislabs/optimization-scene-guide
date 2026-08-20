@@ -127,7 +127,9 @@ function followPlayer() {
   const player = Transform.getOrNull(engine.PlayerEntity)
   if (!player) return
   const cam = Transform.getMutable(camEntity)
-  cam.position = Vector3.add(player.position, config.offset)
+  cam.position.x = player.position.x + config.offset.x
+  cam.position.y = player.position.y + config.offset.y
+  cam.position.z = player.position.z + config.offset.z
   cam.rotation = config.rotation
 }
 
