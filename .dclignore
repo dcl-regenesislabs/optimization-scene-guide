@@ -22,3 +22,8 @@ src
 cursor.config
 cursorignore
 .github
+assets-src
+scripts
+docs
+skills-lock.json
+dclcontext

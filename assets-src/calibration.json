@@ -1,0 +1,1972 @@
+[
+  {
+    "name": "floor_tile_large",
+    "category": "kaykit",
+    "file": "assets-src/kaykit/floor_tile_large.glb",
+    "sizeBytes": 28152,
+    "bbox": {
+      "size": [
+        4,
+        0.15000001713633537,
+        4
+      ],
+      "min": [
+        -2,
+        -0.10000000894069672,
+        -2
+      ],
+      "max": [
+        2,
+        0.05000000819563866,
+        2
+      ]
+    },
+    "tris": 188,
+    "clips": [],
+    "textures": [
+      {
+        "name": "dungeon_texture",
+        "resolution": "1024x1024",
+        "size": 15794,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "floor_wood_large",
+    "category": "kaykit",
+    "file": "assets-src/kaykit/floor_wood_large.glb",
+    "sizeBytes": 35668,
+    "bbox": {
+      "size": [
+        4,
+        0.14999999850988388,
+        4
+      ],
+      "min": [
+        -2,
+        -0.10000000149011612,
+        -2
+      ],
+      "max": [
+        2,
+        0.04999999701976776,
+        2
+      ]
+    },
+    "tris": 272,
+    "clips": [],
+    "textures": [
+      {
+        "name": "dungeon_texture",
+        "resolution": "1024x1024",
+        "size": 15794,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "wall",
+    "category": "kaykit",
+    "file": "assets-src/kaykit/wall.glb",
+    "sizeBytes": 53176,
+    "bbox": {
+      "size": [
+        4,
+        4,
+        1
+      ],
+      "min": [
+        -2,
+        0,
+        -0.5
+      ],
+      "max": [
+        2,
+        4,
+        0.5
+      ]
+    },
+    "tris": 494,
+    "clips": [],
+    "textures": [
+      {
+        "name": "dungeon_texture",
+        "resolution": "1024x1024",
+        "size": 15794,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "wall_doorway",
+    "category": "kaykit",
+    "file": "assets-src/kaykit/wall_doorway.glb",
+    "sizeBytes": 100444,
+    "bbox": {
+      "size": [
+        4,
+        4,
+        0.9999999403953552
+      ],
+      "min": [
+        -2,
+        0,
+        -0.4999999701976776
+      ],
+      "max": [
+        2,
+        4,
+        0.4999999701976776
+      ]
+    },
+    "tris": 448,
+    "clips": [],
+    "textures": [
+      {
+        "name": "dungeon_texture",
+        "resolution": "1024x1024",
+        "size": 15794,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "wall_arched",
+    "category": "kaykit",
+    "file": "assets-src/kaykit/wall_arched.glb",
+    "sizeBytes": 69176,
+    "bbox": {
+      "size": [
+        4.000000238418579,
+        4,
+        1.0000005662441254
+      ],
+      "min": [
+        -2.000000238418579,
+        0,
+        -0.4999999701976776
+      ],
+      "max": [
+        2,
+        4,
+        0.5000005960464478
+      ]
+    },
+    "tris": 724,
+    "clips": [],
+    "textures": [
+      {
+        "name": "dungeon_texture",
+        "resolution": "1024x1024",
+        "size": 15794,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "door",
+    "category": "kaykit",
+    "file": "assets-src/kaykit/door.glb",
+    "sizeBytes": 45636,
+    "bbox": {
+      "size": [
+        2,
+        2.75,
+        0.7735462188720703
+      ],
+      "min": [
+        -0.179901123046875,
+        0,
+        -0.38677310943603516
+      ],
+      "max": [
+        1.820098876953125,
+        2.75,
+        0.38677310943603516
+      ]
+    },
+    "tris": 620,
+    "clips": [],
+    "textures": [
+      {
+        "name": "dungeon_texture",
+        "resolution": "1024x1024",
+        "size": 15794,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "castle-cell-door",
+    "category": "structure",
+    "file": "assets-src/structure/castle-cell-door.glb",
+    "sizeBytes": 672708,
+    "bbox": {
+      "size": [
+        0.080535888671875,
+        2.1254262924194336,
+        1.1568450927734375
+      ],
+      "min": [
+        66.8482437133789,
+        4.199954986572266,
+        -59.49422836303711
+      ],
+      "max": [
+        66.92877960205078,
+        6.325381278991699,
+        -58.33738327026367
+      ]
+    },
+    "tris": 224,
+    "clips": [
+      "close",
+      "open",
+      "idle"
+    ],
+    "textures": [
+      {
+        "name": "Image_94",
+        "resolution": "1024x1024",
+        "size": 658612,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "puzzle04-library-door",
+    "category": "structure",
+    "file": "assets-src/structure/puzzle04-library-door.glb",
+    "sizeBytes": 469656,
+    "bbox": {
+      "size": [
+        2.348472476005554,
+        4.031113147735596,
+        0.728485107421875
+      ],
+      "min": [
+        -0.00011050701141357422,
+        -0.00020265579223632812,
+        -0.12556838989257812
+      ],
+      "max": [
+        2.3483619689941406,
+        4.030910491943359,
+        0.6029167175292969
+      ]
+    },
+    "tris": 2306,
+    "clips": [],
+    "textures": [
+      {
+        "name": "FanstasyPack_TX",
+        "resolution": "512x512",
+        "size": 14915,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "PictureFrame_DogsB",
+        "resolution": "1024x1024",
+        "size": 292217,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "pillar-cat-01",
+    "category": "structure",
+    "file": "assets-src/structure/pillar-cat-01.glb",
+    "sizeBytes": 63996,
+    "bbox": {
+      "size": [
+        1.9601345387071092,
+        2.611925201016514,
+        1.5362231339052066
+      ],
+      "min": [
+        -0.980323769591962,
+        -0.035002416266552136,
+        -0.7681116098024278
+      ],
+      "max": [
+        0.9798107691151472,
+        2.5769227847499616,
+        0.7681115241027787
+      ]
+    },
+    "tris": 598,
+    "clips": [],
+    "textures": [
+      {
+        "name": "file1",
+        "resolution": "512x512",
+        "size": 7117,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tombs",
+    "category": "props",
+    "file": "assets-src/props/tombs.glb",
+    "sizeBytes": 6896520,
+    "bbox": {
+      "size": [
+        76.28217697143555,
+        4.119532406330109,
+        74.39324760437012
+      ],
+      "min": [
+        -102.48597717285156,
+        -0.1814347505569458,
+        2.052967071533203
+      ],
+      "max": [
+        -26.203800201416016,
+        3.938097655773163,
+        76.44621467590332
+      ]
+    },
+    "tris": 119393,
+    "clips": [],
+    "textures": [
+      {
+        "name": "FanstasyPack_TX.png",
+        "resolution": "512x512",
+        "size": 14387,
+        "slots": [
+          "baseColorTexture",
+          "emissiveTexture"
+        ]
+      },
+      {
+        "name": "spiderweb-sketch-vector-18165054.png",
+        "resolution": "1280x1280",
+        "size": 316283,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "scene-base",
+    "category": "furniture",
+    "file": "assets-src/furniture/scene-base.glb",
+    "sizeBytes": 6619492,
+    "bbox": {
+      "size": [
+        16.000005213461918,
+        9.244943082910027,
+        16.000005213461918
+      ],
+      "min": [
+        -8.000002606730959,
+        -0.01939505396410368,
+        -8.000002606730959
+      ],
+      "max": [
+        8.000002606730959,
+        9.225548028945923,
+        8.000002606730959
+      ]
+    },
+    "tris": 16045,
+    "clips": [],
+    "textures": [
+      {
+        "name": "FloorBake",
+        "resolution": "1024x1024",
+        "size": 1030138,
+        "slots": [
+          "baseColorTexture",
+          "emissiveTexture"
+        ]
+      },
+      {
+        "name": "wood_Normal",
+        "resolution": "1024x1024",
+        "size": 1071250,
+        "slots": [
+          "normalTexture"
+        ]
+      },
+      {
+        "name": "wood_ORM",
+        "resolution": "512x512",
+        "size": 131162,
+        "slots": [
+          "metallicRoughnessTexture"
+        ]
+      },
+      {
+        "name": "paperLow",
+        "resolution": "1024x1024",
+        "size": 1067373,
+        "slots": [
+          "baseColorTexture",
+          "emissiveTexture"
+        ]
+      },
+      {
+        "name": "PaperBaje",
+        "resolution": "1024x1024",
+        "size": 776737,
+        "slots": [
+          "baseColorTexture",
+          "emissiveTexture"
+        ]
+      },
+      {
+        "name": "Book1Bake",
+        "resolution": "1024x1024",
+        "size": 927036,
+        "slots": [
+          "baseColorTexture",
+          "emissiveTexture"
+        ]
+      },
+      {
+        "name": "pen",
+        "resolution": "512x512",
+        "size": 109422,
+        "slots": [
+          "baseColorTexture",
+          "emissiveTexture"
+        ]
+      },
+      {
+        "name": "booksmallBake",
+        "resolution": "1024x1024",
+        "size": 850006,
+        "slots": [
+          "baseColorTexture",
+          "emissiveTexture"
+        ]
+      },
+      {
+        "name": "wordSearchothers",
+        "resolution": "1024x1024",
+        "size": 86667,
+        "slots": [
+          "baseColorTexture",
+          "emissiveTexture"
+        ]
+      },
+      {
+        "name": "candlebake",
+        "resolution": "512x512",
+        "size": 188784,
+        "slots": [
+          "baseColorTexture",
+          "emissiveTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "dungeon-props1",
+    "category": "props",
+    "file": "assets-src/props/dungeon-props1.glb",
+    "sizeBytes": 30264576,
+    "bbox": {
+      "size": [
+        110.71387100219727,
+        21.770925521850586,
+        119.99103164672852
+      ],
+      "min": [
+        -72.61763000488281,
+        12.599775314331055,
+        -68.03588104248047
+      ],
+      "max": [
+        38.09624099731445,
+        34.37070083618164,
+        51.95515060424805
+      ]
+    },
+    "tris": 112958,
+    "clips": [],
+    "textures": [
+      {
+        "name": "Image_0",
+        "resolution": "1024x1024",
+        "size": 706940,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_0",
+        "resolution": "1024x1024",
+        "size": 1087428,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_1",
+        "resolution": "512x512",
+        "size": 355560,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_2",
+        "resolution": "1024x1024",
+        "size": 1499572,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_3",
+        "resolution": "1024x1024",
+        "size": 1465284,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_4",
+        "resolution": "1024x1024",
+        "size": 1346604,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_5",
+        "resolution": "1024x1024",
+        "size": 1189612,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_6",
+        "resolution": "1024x1024",
+        "size": 1114852,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_7",
+        "resolution": "1024x1024",
+        "size": 1560084,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_8",
+        "resolution": "512x512",
+        "size": 319136,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_9",
+        "resolution": "512x512",
+        "size": 192156,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_10",
+        "resolution": "1024x1024",
+        "size": 775540,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_11-web_opacity",
+        "resolution": "1024x1024",
+        "size": 653698,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_12",
+        "resolution": "1024x1024",
+        "size": 658612,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_13",
+        "resolution": "1024x1024",
+        "size": 1017732,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_14",
+        "resolution": "1024x1024",
+        "size": 1457484,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_15",
+        "resolution": "1024x1024",
+        "size": 1557208,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_16",
+        "resolution": "4096x4096",
+        "size": 3365492,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_17",
+        "resolution": "1024x1024",
+        "size": 661936,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_18",
+        "resolution": "1024x1024",
+        "size": 921312,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_19",
+        "resolution": "1024x1024",
+        "size": 735832,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_21",
+        "resolution": "1024x1024",
+        "size": 1218912,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_22",
+        "resolution": "1024x1024",
+        "size": 1167004,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Image_23",
+        "resolution": "1024x1024",
+        "size": 759916,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tables",
+    "category": "furniture",
+    "file": "assets-src/furniture/tables.glb",
+    "sizeBytes": 211836,
+    "bbox": {
+      "size": [
+        14.005301475524902,
+        1.2500000019479045,
+        14.005301475524902
+      ],
+      "min": [
+        -15.002650260925293,
+        -1.947904504362441e-9,
+        0.997349739074707
+      ],
+      "max": [
+        -0.9973487854003906,
+        1.25,
+        15.00265121459961
+      ]
+    },
+    "tris": 2740,
+    "clips": [],
+    "textures": [
+      {
+        "name": "Genesis_TX",
+        "resolution": "512x512",
+        "size": 16050,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "fireplace",
+    "category": "furniture",
+    "file": "assets-src/furniture/fireplace.glb",
+    "sizeBytes": 63120,
+    "bbox": {
+      "size": [
+        1.581568568164812,
+        2.3052878435841655,
+        1.7223937000126235
+      ],
+      "min": [
+        -0.790784284082406,
+        -0.16677021678426823,
+        -0.8611968519263913
+      ],
+      "max": [
+        0.790784284082406,
+        2.138517626799897,
+        0.8611968480862322
+      ]
+    },
+    "tris": 578,
+    "clips": [],
+    "textures": [
+      {
+        "name": "file1",
+        "resolution": "512x512",
+        "size": 7117,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "bookshelf",
+    "category": "furniture",
+    "file": "assets-src/furniture/bookshelf.glb",
+    "sizeBytes": 46444,
+    "bbox": {
+      "size": [
+        4.164505481719971,
+        10.26240348815918,
+        2.399428367614746
+      ],
+      "min": [
+        -2.039641857147217,
+        0.03386116027832031,
+        -1.2743781805038452
+      ],
+      "max": [
+        2.124863624572754,
+        10.2962646484375,
+        1.1250501871109009
+      ]
+    },
+    "tris": 790,
+    "clips": [],
+    "textures": [
+      {
+        "name": "MEGAMATERIA_Emission",
+        "resolution": "128x128",
+        "size": 6820,
+        "slots": [
+          "emissiveTexture"
+        ]
+      },
+      {
+        "name": "MEGAMATERIAL_BaseColor",
+        "resolution": "128x128",
+        "size": 14612,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "MEGAMATERIA_Attributes",
+        "resolution": "128x128",
+        "size": 801,
+        "slots": [
+          "metallicRoughnessTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "chair-01",
+    "category": "furniture",
+    "file": "assets-src/furniture/chair-01.glb",
+    "sizeBytes": 1180984,
+    "bbox": {
+      "size": [
+        1.988835871219635,
+        2.4154834747314453,
+        1.4594539999961853
+      ],
+      "min": [
+        -0.9812962412834167,
+        -0.02313852310180664,
+        -0.7356820106506348
+      ],
+      "max": [
+        1.0075396299362183,
+        2.3923449516296387,
+        0.7237719893455505
+      ]
+    },
+    "tris": 592,
+    "clips": [],
+    "textures": [
+      {
+        "name": "BlueVelvet",
+        "resolution": "512x512",
+        "size": 597941,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "BasicWood",
+        "resolution": "512x512",
+        "size": 560772,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "puzzle04-globe",
+    "category": "furniture",
+    "file": "assets-src/furniture/puzzle04-globe.glb",
+    "sizeBytes": 25780,
+    "bbox": {
+      "size": [
+        0.9473564624786377,
+        0.9978833794593811,
+        0.9771848320960999
+      ],
+      "min": [
+        -0.47680023312568665,
+        -0.5028963088989258,
+        -0.49144962430000305
+      ],
+      "max": [
+        0.47055622935295105,
+        0.4949870705604553,
+        0.4857352077960968
+      ]
+    },
+    "tris": 100,
+    "clips": [],
+    "textures": [
+      {
+        "name": "FanstasyPack_TX",
+        "resolution": "512x512",
+        "size": 14915,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "shelf-clickable",
+    "category": "furniture",
+    "file": "assets-src/furniture/shelf-clickable.glb",
+    "sizeBytes": 34500,
+    "bbox": {
+      "size": [
+        1.500000107844059,
+        2.452649694296645,
+        0.11701751127839088
+      ],
+      "min": [
+        -0.7500000539220295,
+        -1.8766248449519098,
+        -0.044385459274053574
+      ],
+      "max": [
+        0.7500000539220295,
+        0.5760248493447351,
+        0.07263205200433731
+      ]
+    },
+    "tris": 274,
+    "clips": [],
+    "textures": [
+      {
+        "name": "Genesis_TX",
+        "resolution": "512x512",
+        "size": 19841,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "carpet",
+    "category": "furniture",
+    "file": "assets-src/furniture/carpet.glb",
+    "sizeBytes": 505308,
+    "bbox": {
+      "size": [
+        5.698082685470581,
+        0.032373905181884766,
+        3.8134478330612183
+      ],
+      "min": [
+        -2.84904146194458,
+        -0.01618671417236328,
+        -1.9067238569259644
+      ],
+      "max": [
+        2.849041223526001,
+        0.016187191009521484,
+        1.906723976135254
+      ]
+    },
+    "tris": 24,
+    "clips": [],
+    "textures": [
+      {
+        "name": "29843341-carpet-texture",
+        "resolution": "1300x897",
+        "size": 501598,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "antorcha",
+    "category": "props",
+    "file": "assets-src/props/antorcha.glb",
+    "sizeBytes": 54004,
+    "bbox": {
+      "size": [
+        0.1744786873459816,
+        1.9707635063678026,
+        0.17155179381370544
+      ],
+      "min": [
+        -0.08563443273305893,
+        -0.00033623166382312775,
+        -0.08564680069684982
+      ],
+      "max": [
+        0.08884425461292267,
+        1.9704272747039795,
+        0.08590499311685562
+      ]
+    },
+    "tris": 232,
+    "clips": [
+      "Antorcha"
+    ],
+    "textures": [
+      {
+        "name": "MT_Color_Atlas",
+        "resolution": "512x512",
+        "size": 18653,
+        "slots": [
+          "baseColorTexture",
+          "emissiveTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "statue-01",
+    "category": "props",
+    "file": "assets-src/props/statue-01.glb",
+    "sizeBytes": 198932,
+    "bbox": {
+      "size": [
+        1.2247956991195679,
+        3.4413454039022326,
+        2.7421733140945435
+      ],
+      "min": [
+        -0.6136679649353027,
+        -0.002025793306529522,
+        -0.6284419298171997
+      ],
+      "max": [
+        0.6111277341842651,
+        3.439319610595703,
+        2.1137313842773438
+      ]
+    },
+    "tris": 1803,
+    "clips": [],
+    "textures": [
+      {
+        "name": "FanstasyPack_TX",
+        "resolution": "512x512",
+        "size": 15078,
+        "slots": [
+          "baseColorTexture",
+          "emissiveTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "knight-statue",
+    "category": "props",
+    "file": "assets-src/props/knight-statue.glb",
+    "sizeBytes": 1218956,
+    "bbox": {
+      "size": [
+        1.0614776611328125,
+        2.688906952738762,
+        0.7443008422851562
+      ],
+      "min": [
+        -64.9930419921875,
+        0.16809339821338654,
+        75.50833129882812
+      ],
+      "max": [
+        -63.93156433105469,
+        2.8570003509521484,
+        76.25263214111328
+      ]
+    },
+    "tris": 3792,
+    "clips": [
+      "Knight_collider",
+      "Knight"
+    ],
+    "textures": [
+      {
+        "name": "Image_13",
+        "resolution": "1024x1024",
+        "size": 1100228,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "barrel-4",
+    "category": "props",
+    "file": "assets-src/props/barrel-4.glb",
+    "sizeBytes": 108956,
+    "bbox": {
+      "size": [
+        2.3848533630371094,
+        1.2591766715049744,
+        1.0569610595703125
+      ],
+      "min": [
+        -1.1924266815185547,
+        -0.029588401317596436,
+        -0.49848079681396484
+      ],
+      "max": [
+        1.1924266815185547,
+        1.229588270187378,
+        0.5584802627563477
+      ]
+    },
+    "tris": 2880,
+    "clips": [],
+    "textures": [
+      {
+        "name": "FanstasyPack_TX",
+        "resolution": "512x512",
+        "size": 14915,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crate",
+    "category": "props",
+    "file": "assets-src/props/crate.glb",
+    "sizeBytes": 52208,
+    "bbox": {
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "min": [
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "max": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "tris": 488,
+    "clips": [],
+    "textures": [
+      {
+        "name": "",
+        "resolution": "512x512",
+        "size": 19844,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crate-long-02",
+    "category": "props",
+    "file": "assets-src/props/crate-long-02.glb",
+    "sizeBytes": 25508,
+    "bbox": {
+      "size": [
+        1.98634672164917,
+        0.4879309432581067,
+        0.7604408860206604
+      ],
+      "min": [
+        -0.9819679260253906,
+        -0.005376090295612812,
+        -0.3802204430103302
+      ],
+      "max": [
+        1.0043787956237793,
+        0.4825548529624939,
+        0.3802204430103302
+      ]
+    },
+    "tris": 216,
+    "clips": [],
+    "textures": [
+      {
+        "name": "PiratesPack_TX.png",
+        "resolution": "512x512",
+        "size": 8600,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "sword",
+    "category": "props",
+    "file": "assets-src/props/sword.glb",
+    "sizeBytes": 11752,
+    "bbox": {
+      "size": [
+        0.2863249893501951,
+        0.03554552058062077,
+        1.4234054413855972
+      ],
+      "min": [
+        -0.14316249467509756,
+        -0.017772760290310385,
+        -0.4851446284118808
+      ],
+      "max": [
+        0.14316249467509756,
+        0.017772760290310385,
+        0.9382608129737164
+      ]
+    },
+    "tris": 76,
+    "clips": [],
+    "textures": [
+      {
+        "name": "textures_palette",
+        "resolution": "512x512",
+        "size": 5038,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "shield",
+    "category": "props",
+    "file": "assets-src/props/shield.glb",
+    "sizeBytes": 27812,
+    "bbox": {
+      "size": [
+        1,
+        0.17400739155709743,
+        1
+      ],
+      "min": [
+        -0.5,
+        -0.007025575265288353,
+        -0.5
+      ],
+      "max": [
+        0.5,
+        0.16698181629180908,
+        0.5
+      ]
+    },
+    "tris": 298,
+    "clips": [
+      "shield",
+      "shield_spin"
+    ],
+    "textures": [
+      {
+        "name": "textures_palette",
+        "resolution": "512x512",
+        "size": 5038,
+        "slots": [
+          "baseColorTexture",
+          "emissiveTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "cage",
+    "category": "props",
+    "file": "assets-src/props/cage.glb",
+    "sizeBytes": 892912,
+    "bbox": {
+      "size": [
+        5.233832359313965,
+        8.705052375793457,
+        5.233832597732544
+      ],
+      "min": [
+        -2.6169159412384033,
+        1.9308881759643555,
+        -2.6169166564941406
+      ],
+      "max": [
+        2.6169164180755615,
+        10.635940551757812,
+        2.6169159412384033
+      ]
+    },
+    "tris": 928,
+    "clips": [
+      "Cage"
+    ],
+    "textures": [
+      {
+        "name": "T_Plains_Ruins_Cage_D",
+        "resolution": "512x512",
+        "size": 572476,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "T_Plains_Ruins_Cage_D",
+        "resolution": "512x512",
+        "size": 276987,
+        "slots": [
+          "metallicRoughnessTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "bones-skull-01",
+    "category": "props",
+    "file": "assets-src/props/bones-skull-01.glb",
+    "sizeBytes": 25148,
+    "bbox": {
+      "size": [
+        0.4555712938308716,
+        0.45311818667687476,
+        0.5862904489040375
+      ],
+      "min": [
+        -0.2277856469154358,
+        0.0009047274943441153,
+        -0.3085571527481079
+      ],
+      "max": [
+        0.2277856469154358,
+        0.45402291417121887,
+        0.27773329615592957
+      ]
+    },
+    "tris": 196,
+    "clips": [],
+    "textures": [
+      {
+        "name": "PiratesPack_TX.png",
+        "resolution": "512x512",
+        "size": 8600,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "skull-01",
+    "category": "props",
+    "file": "assets-src/props/skull-01.glb",
+    "sizeBytes": 87328,
+    "bbox": {
+      "size": [
+        1.927869200706482,
+        1.4633466005325317,
+        1.3030737042427063
+      ],
+      "min": [
+        -0.9161700010299683,
+        0.007800489664077759,
+        -0.6263572573661804
+      ],
+      "max": [
+        1.0116991996765137,
+        1.4711470901966095,
+        0.6767164468765259
+      ]
+    },
+    "tris": 302,
+    "clips": [
+      "Play"
+    ],
+    "textures": [
+      {
+        "name": "Skull_01_Aura_Albedo",
+        "resolution": "128x128",
+        "size": 53556,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "Halloween_ColorPalette",
+        "resolution": "256x256",
+        "size": 2074,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crypt01",
+    "category": "props",
+    "file": "assets-src/props/crypt01.glb",
+    "sizeBytes": 116372,
+    "bbox": {
+      "size": [
+        1.840627851093065,
+        1.332877663390292,
+        2.9528178641800933
+      ],
+      "min": [
+        -1.0192239147327167,
+        0.0948408842086792,
+        -1.4811234454762725
+      ],
+      "max": [
+        0.8214039363603483,
+        1.427718547598971,
+        1.4716944187038206
+      ]
+    },
+    "tris": 995,
+    "clips": [
+      "Trigger"
+    ],
+    "textures": [
+      {
+        "name": "FanstasyPack_TX",
+        "resolution": "512x512",
+        "size": 20371,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "glow",
+        "resolution": "128x128",
+        "size": 18855,
+        "slots": [
+          "baseColorTexture",
+          "emissiveTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crypt02",
+    "category": "props",
+    "file": "assets-src/props/crypt02.glb",
+    "sizeBytes": 208272,
+    "bbox": {
+      "size": [
+        1.77562016248703,
+        2.4298305064439774,
+        2.3416903018951416
+      ],
+      "min": [
+        -0.8252053260803223,
+        -0.13076253235340118,
+        -0.6393918991088867
+      ],
+      "max": [
+        0.9504148364067078,
+        2.299067974090576,
+        1.7022984027862549
+      ]
+    },
+    "tris": 2152,
+    "clips": [
+      "Trigger"
+    ],
+    "textures": [
+      {
+        "name": "FanstasyPack_TX",
+        "resolution": "512x512",
+        "size": 20371,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crypt03",
+    "category": "props",
+    "file": "assets-src/props/crypt03.glb",
+    "sizeBytes": 110068,
+    "bbox": {
+      "size": [
+        1.6452535390853882,
+        1.7211332619190216,
+        3.299582839012146
+      ],
+      "min": [
+        -0.8208289742469788,
+        0.06764265894889832,
+        -1.6035648584365845
+      ],
+      "max": [
+        0.8244245648384094,
+        1.78877592086792,
+        1.6960179805755615
+      ]
+    },
+    "tris": 670,
+    "clips": [
+      "Trigger"
+    ],
+    "textures": [
+      {
+        "name": "FanstasyPack_TX",
+        "resolution": "512x512",
+        "size": 20371,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "glow",
+        "resolution": "128x128",
+        "size": 18855,
+        "slots": [
+          "baseColorTexture",
+          "emissiveTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "french-grave",
+    "category": "props",
+    "file": "assets-src/props/french-grave.glb",
+    "sizeBytes": 340900,
+    "bbox": {
+      "size": [
+        1.887435495853424,
+        1.3328777551651,
+        3.002302408218384
+      ],
+      "min": [
+        -1.019223928451538,
+        0.0948406457901001,
+        -1.501151204109192
+      ],
+      "max": [
+        0.868211567401886,
+        1.4277184009552002,
+        1.501151204109192
+      ]
+    },
+    "tris": 1281,
+    "clips": [
+      "Trigger_Close",
+      "Trigger"
+    ],
+    "textures": [
+      {
+        "name": "FanstasyPack_TX",
+        "resolution": "512x512",
+        "size": 20371,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "graves_tx",
+        "resolution": "1024x1024",
+        "size": 179519,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "glow",
+        "resolution": "128x128",
+        "size": 18855,
+        "slots": [
+          "baseColorTexture",
+          "emissiveTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "chest",
+    "category": "props",
+    "file": "assets-src/props/chest.glb",
+    "sizeBytes": 271588,
+    "bbox": {
+      "size": [
+        0.9306528866291046,
+        0.8878669738769531,
+        1.3254013657569885
+      ],
+      "min": [
+        -0.46504124999046326,
+        -0.0002580881118774414,
+        -0.6627004742622375
+      ],
+      "max": [
+        0.46561163663864136,
+        0.8876088857650757,
+        0.662700891494751
+      ]
+    },
+    "tris": 2274,
+    "clips": [
+      "open",
+      "main"
+    ],
+    "textures": [
+      {
+        "name": "Genesis_TX.png",
+        "resolution": "512x512",
+        "size": 15972,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "chest-pirates",
+    "category": "props",
+    "file": "assets-src/props/chest-pirates.glb",
+    "sizeBytes": 51412,
+    "bbox": {
+      "size": [
+        1.4693551659584045,
+        0.6649470329284668,
+        0.6791554689407349
+      ],
+      "min": [
+        -0.7346776127815247,
+        -0.0005808472633361816,
+        -0.32733261585235596
+      ],
+      "max": [
+        0.7346775531768799,
+        0.6643661856651306,
+        0.3518228530883789
+      ]
+    },
+    "tris": 580,
+    "clips": [
+      "close",
+      "open",
+      "main"
+    ],
+    "textures": [
+      {
+        "name": "PiratesPack_TX",
+        "resolution": "512x512",
+        "size": 5694,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "anvil-01",
+    "category": "props",
+    "file": "assets-src/props/anvil-01.glb",
+    "sizeBytes": 38332,
+    "bbox": {
+      "size": [
+        1.1328339576721191,
+        1.0997624287265353,
+        0.7057623267173767
+      ],
+      "min": [
+        -0.49850332736968994,
+        0.0009008756023831666,
+        -0.3528810739517212
+      ],
+      "max": [
+        0.6343306303024292,
+        1.1006633043289185,
+        0.3528812527656555
+      ]
+    },
+    "tris": 322,
+    "clips": [],
+    "textures": [
+      {
+        "name": "FanstasyPack_TX",
+        "resolution": "512x512",
+        "size": 15078,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "armor",
+    "category": "props",
+    "file": "assets-src/props/armor.glb",
+    "sizeBytes": 39292,
+    "bbox": {
+      "size": [
+        1.2433714866638184,
+        1.3170890808105469,
+        0.965335488319397
+      ],
+      "min": [
+        -0.6216967105865479,
+        0,
+        -0.42802369594573975
+      ],
+      "max": [
+        0.6216747760772705,
+        1.3170890808105469,
+        0.5373117923736572
+      ]
+    },
+    "tris": 516,
+    "clips": [
+      "spin"
+    ],
+    "textures": [
+      {
+        "name": "Genesis_TX",
+        "resolution": "512x512",
+        "size": 19841,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "flag-01",
+    "category": "props",
+    "file": "assets-src/props/flag-01.glb",
+    "sizeBytes": 764664,
+    "bbox": {
+      "size": [
+        2,
+        4,
+        0
+      ],
+      "min": [
+        -1,
+        -4.006025791168213,
+        4.76837158203125e-7
+      ],
+      "max": [
+        1,
+        -0.006025791168212891,
+        4.76837158203125e-7
+      ]
+    },
+    "tris": 200,
+    "clips": [
+      "ArmatureAction"
+    ],
+    "textures": [
+      {
+        "name": "GameSigns",
+        "resolution": "1024x1024",
+        "size": 737390,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "big-flame",
+    "category": "fx",
+    "file": "assets-src/fx/big-flame.glb",
+    "sizeBytes": 315696,
+    "bbox": {
+      "size": [
+        1.0873869600704142,
+        1.9949705699144231,
+        1.0856170611384486
+      ],
+      "min": [
+        -0.5427654028634219,
+        1.0673211136656464,
+        -0.8467802372952448
+      ],
+      "max": [
+        0.5446215572069922,
+        3.0622916835800695,
+        0.23883682384320376
+      ]
+    },
+    "tris": 216,
+    "clips": [
+      "BigFlameLoop"
+    ],
+    "textures": [
+      {
+        "name": "Ram_ColorAtlas.png",
+        "resolution": "256x256",
+        "size": 47250,
+        "slots": [
+          "emissiveTexture"
+        ]
+      },
+      {
+        "name": "Ram_ColorAtlas.png-Ram_ColorAtlas_Alpha.png",
+        "resolution": "256x256",
+        "size": 69981,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "king",
+    "category": "creatures",
+    "file": "assets-src/creatures/king.glb",
+    "sizeBytes": 1491140,
+    "bbox": {
+      "size": [
+        1.3764382600784302,
+        2.1481741070747375,
+        0.934745728969574
+      ],
+      "min": [
+        -0.6882191300392151,
+        -0.0013650059700012207,
+        -0.512688934803009
+      ],
+      "max": [
+        0.6882191300392151,
+        2.1468091011047363,
+        0.42205679416656494
+      ]
+    },
+    "tris": 12308,
+    "clips": [
+      "Throne",
+      "idle",
+      "laugh",
+      "king_collider"
+    ],
+    "textures": [
+      {
+        "name": "Throne",
+        "resolution": "2048x2048",
+        "size": 258465,
+        "slots": [
+          "baseColorTexture"
+        ]
+      },
+      {
+        "name": "King",
+        "resolution": "2048x2048",
+        "size": 342834,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tomb-chaser",
+    "category": "creatures",
+    "file": "assets-src/creatures/tomb-chaser.glb",
+    "sizeBytes": 307868,
+    "bbox": {
+      "size": [
+        2.8459898190114075,
+        2.7128779888153076,
+        1.2563079595565796
+      ],
+      "min": [
+        -1.422994839680456,
+        0.5422831773757935,
+        -0.5282212123274803
+      ],
+      "max": [
+        1.4229949793309515,
+        3.255161166191101,
+        0.7280867472290993
+      ]
+    },
+    "tris": 4184,
+    "clips": [
+      "Armature.002|Take 001|BaseLayer"
+    ],
+    "textures": [
+      {
+        "name": "ghost_TX",
+        "resolution": "512x512",
+        "size": 28267,
+        "slots": [
+          "baseColorTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "skeleton",
+    "category": "creatures",
+    "file": "assets-src/creatures/skeleton.glb",
+    "sizeBytes": 1051384,
+    "bbox": {
+      "size": [
+        0.018157810162950816,
+        0.00384196222001086,
+        0.01899114646017892
+      ],
+      "min": [
+        -0.009090088998747858,
+        -0.002655590967093107,
+        0.0002985164402035765
+      ],
+      "max": [
+        0.009067721164202958,
+        0.0011863712529177532,
+        0.019289662900382497
+      ]
+    },
+    "tris": 4075,
+    "clips": [
+      "thriller_base"
+    ],
+    "textures": [
+      {
+        "name": "Genesis_TX",
+        "resolution": "512x512",
+        "size": 16050,
+        "slots": [
+          "baseColorTexture",
+          "emissiveTexture"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "skeleton-hands",
+    "category": "creatures",
+    "file": "assets-src/creatures/skeleton-hands.glb",
+    "sizeBytes": 942340,
+    "bbox": {
+      "size": [
+        218.27412572995672,
+        94.00444659019882,
+        53.034557792516594
+      ],
+      "min": [
+        -104.40862966323948,
+        373.00763759849593,
+        -35.24299711297651
+      ],
+      "max": [
+        113.86549606671724,
+        467.01208418869476,
+        17.791560679540083
+      ]
+    },
+    "tris": 18752,
+    "clips": [
+      "Appear",
+      "FingerUp_Action",
+      "Idle",
+      "Rock_Action",
+      "SimpleMovement_Action"
+    ],
+    "textures": [
+      {
+        "name": "Genesis_TX",
+        "resolution": "512x512",
+        "size": 16050,
+        "slots": [
+          "baseColorTexture",
+          "emissiveTexture"
+        ]
+      }
+    ]
+  }
+]

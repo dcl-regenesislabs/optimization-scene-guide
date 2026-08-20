@@ -6,12 +6,20 @@
     "start": "sdk-commands start",
     "deploy": "sdk-commands deploy",
     "build": "sdk-commands build",
+    "assets:fetch": "node scripts/fetch-sources.mjs",
+    "assets:worsen": "node scripts/worsen.mjs",
+    "assets:report": "node scripts/report.mjs",
+    "assets:rebuild": "npm run assets:fetch && npm run assets:worsen && npm run assets:report",
     "upgrade-sdk": "npm install --save-dev @dcl/sdk@latest",
     "upgrade-sdk:next": "npm install --save-dev @dcl/sdk@next"
   },
   "devDependencies": {
-    "@dcl/js-runtime": "latest",
-    "@dcl/sdk": "latest"
+    "@dcl/js-runtime": "7.26.0",
+    "@dcl/sdk": "latest",
+    "@gltf-transform/core": "4.4.2",
+    "@gltf-transform/extensions": "4.4.2",
+    "@gltf-transform/functions": "4.4.2",
+    "sharp": "0.34.5"
   },
   "engines": {
     "node": ">=16.0.0",
