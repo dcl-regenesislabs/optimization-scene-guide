@@ -1,4 +1,4 @@
-import { engine, Entity, Transform, MeshRenderer, MeshCollider, Material, ColliderLayer } from '@dcl/sdk/ecs'
+import { engine, Entity, Transform, MeshRenderer, Material } from '@dcl/sdk/ecs'
 import { Vector3, Quaternion, Color3, Color4 } from '@dcl/sdk/math'
 import { Quadrant, FLOOR_Y } from './types'
 
@@ -79,7 +79,8 @@ function cube(position: Vector3, scale: Vector3, rotationY: number, material: Cu
   const e = engine.addEntity()
   Transform.create(e, { position, scale, rotation: Quaternion.fromEulerDegrees(0, rotationY, 0) })
   MeshRenderer.setBox(e)
-  MeshCollider.setBox(e, ColliderLayer.CL_PHYSICS | ColliderLayer.CL_POINTER)
+  // no MeshCollider: the mosaic floats 3+ m overhead and the heaps are pure
+  // decoration — 624 physics + pointer bodies nobody can ever touch
   Material.setPbrMaterial(e, material)
   return e
 }

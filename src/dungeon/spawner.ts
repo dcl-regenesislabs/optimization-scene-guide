@@ -1,4 +1,4 @@
-import { engine, Entity, Transform, GltfContainer, Animator } from '@dcl/sdk/ecs'
+import { engine, Entity, Transform, GltfContainer, Animator, ColliderLayer } from '@dcl/sdk/ecs'
 import { Vector3, Quaternion } from '@dcl/sdk/math'
 import { MODEL_INFO, Placement, modelSrc } from './types'
 
@@ -11,13 +11,25 @@ export interface SpawnedPlacements {
   ghostAnchors: Entity[]
 }
 
-/**
- * Anti-pattern #2: every model — decorative bones included — gets FULL
- * collision on both visible and invisible meshes (3 = physics + pointer).
- * The two 100k+-triangle prop sets become physics bodies at full resolution,
- * and models that ship hidden `_collider` helper meshes get those registered
- * a second time.
+/*
+ * Per-role collision: everything walkable/blocking gets CL_PHYSICS on its
+ * visible meshes; small, floating or purely decorative models get none.
+ * Nothing in the scene is clickable, so CL_POINTER is off everywhere, and
+ * invisibleMeshesCollisionMask stays 0 so hidden `_collider` helper meshes
+ * don't register a second physics body.
  */
+const NO_COLLISION = new Set([
+  'props/torch', // wall-mounted, above head height
+  'props/sword', // floor litter
+  'props/shield',
+  'props/bones_skull',
+  'props/glow_skull',
+  'props/wall_flag',
+  'furniture/carpet',
+  'fx/brazier_flame', // fire
+  'creatures/ghost' // floats through the corridor; no gameplay interaction
+])
+
 export function spawnPlacements(placements: Placement[]): SpawnedPlacements {
   const entities: Entity[] = []
   const ceilings: Entity[] = []
@@ -40,8 +52,8 @@ export function spawnPlacements(placements: Placement[]): SpawnedPlacements {
     })
     GltfContainer.create(model, {
       src: modelSrc(placement),
-      visibleMeshesCollisionMask: 3,
-      invisibleMeshesCollisionMask: 3
+      visibleMeshesCollisionMask: NO_COLLISION.has(placement.model) ? ColliderLayer.CL_NONE : ColliderLayer.CL_PHYSICS,
+      invisibleMeshesCollisionMask: ColliderLayer.CL_NONE
     })
 
     if (placement.animClip) {
