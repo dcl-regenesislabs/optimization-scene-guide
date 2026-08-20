@@ -1,6 +1,6 @@
-import { engine, Transform, MeshRenderer, MeshCollider, Material, ColliderLayer } from '@dcl/sdk/ecs'
+import { engine, Entity, Transform, MeshRenderer, MeshCollider, Material, ColliderLayer } from '@dcl/sdk/ecs'
 import { Vector3, Quaternion, Color3, Color4 } from '@dcl/sdk/math'
-import { QUADRANTS, FLOOR_Y } from './types'
+import { Quadrant, FLOOR_Y } from './types'
 
 /**
  * Anti-pattern #6 — material spam.
@@ -75,23 +75,26 @@ interface CubeMaterial {
   roughness: number
 }
 
-function cube(position: Vector3, scale: Vector3, rotationY: number, material: CubeMaterial) {
+function cube(position: Vector3, scale: Vector3, rotationY: number, material: CubeMaterial): Entity {
   const e = engine.addEntity()
   Transform.create(e, { position, scale, rotation: Quaternion.fromEulerDegrees(0, rotationY, 0) })
   MeshRenderer.setBox(e)
   MeshCollider.setBox(e, ColliderLayer.CL_PHYSICS | ColliderLayer.CL_POINTER)
   Material.setPbrMaterial(e, material)
+  return e
 }
 
-export function createBossHoards() {
-  QUADRANTS.forEach((q, quadrantIndex) => {
-    const rand = makeRandom(quadrantIndex + 1)
+/** One throne room's hoard (mosaic + heaps). Returns the spawned entities. */
+export function createBossHoard(q: Quadrant, quadrantIndex: number): Entity[] {
+  const entities: Entity[] = []
+  const rand = makeRandom(quadrantIndex + 1)
 
-    // trophy mosaic — stained-glass wall of tiles, every tile its own material
-    for (let row = 0; row < MOSAIC_ROWS; row++) {
-      for (let col = 0; col < MOSAIC_COLS; col++) {
-        const hue = (col / MOSAIC_COLS + row * 0.13 + rand() * 0.06) % 1
-        const c = hsv(hue, 0.7 + rand() * 0.25, 0.9)
+  // trophy mosaic — stained-glass wall of tiles, every tile its own material
+  for (let row = 0; row < MOSAIC_ROWS; row++) {
+    for (let col = 0; col < MOSAIC_COLS; col++) {
+      const hue = (col / MOSAIC_COLS + row * 0.13 + rand() * 0.06) % 1
+      const c = hsv(hue, 0.7 + rand() * 0.25, 0.9)
+      entities.push(
         cube(
           Vector3.create(q.dx + MOSAIC_ORIGIN_X + col * MOSAIC_STEP, MOSAIC_BASE_Y + row * MOSAIC_STEP, q.dz + MOSAIC_Z),
           Vector3.create(0.85, 0.85, 0.2),
@@ -104,18 +107,20 @@ export function createBossHoards() {
             roughness: 0.2 + rand() * 0.5
           }
         )
-      }
+      )
     }
+  }
 
-    // treasure heaps — mostly gold, the odd glowing gem, every cube its own material
-    for (const heapX of HEAP_CENTERS_X) {
-      HEAP_LAYERS.forEach((count, layer) => {
-        const layerY = FLOOR_Y + 0.35 + layer * 0.55
-        for (let ix = 0; ix < count; ix++) {
-          for (let iz = 0; iz < count; iz++) {
-            const gem = rand() < 0.12
-            const c = gem ? hsv(rand(), 0.9, 1) : hsv(0.09 + rand() * 0.05, 0.75 + rand() * 0.2, 0.75 + rand() * 0.25)
-            const size = 0.55 + rand() * 0.25
+  // treasure heaps — mostly gold, the odd glowing gem, every cube its own material
+  for (const heapX of HEAP_CENTERS_X) {
+    HEAP_LAYERS.forEach((count, layer) => {
+      const layerY = FLOOR_Y + 0.35 + layer * 0.55
+      for (let ix = 0; ix < count; ix++) {
+        for (let iz = 0; iz < count; iz++) {
+          const gem = rand() < 0.12
+          const c = gem ? hsv(rand(), 0.9, 1) : hsv(0.09 + rand() * 0.05, 0.75 + rand() * 0.2, 0.75 + rand() * 0.25)
+          const size = 0.55 + rand() * 0.25
+          entities.push(
             cube(
               Vector3.create(
                 q.dx + heapX + (ix - (count - 1) / 2) * HEAP_SPACING + (rand() - 0.5) * 0.16,
@@ -132,9 +137,10 @@ export function createBossHoards() {
                 roughness: gem ? 0.1 : 0.05 + rand() * 0.3
               }
             )
-          }
+          )
         }
-      })
-    }
-  })
+      }
+    })
+  }
+  return entities
 }
