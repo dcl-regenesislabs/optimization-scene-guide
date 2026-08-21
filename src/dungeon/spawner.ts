@@ -1,4 +1,4 @@
-import { engine, Entity, Transform, GltfContainer, Animator, ColliderLayer } from '@dcl/sdk/ecs'
+import { engine, Entity, Transform, GltfContainer, Animator, ColliderLayer, MeshCollider } from '@dcl/sdk/ecs'
 import { Vector3, Quaternion } from '@dcl/sdk/math'
 import { MODEL_INFO, Placement, modelSrc } from './types'
 
@@ -12,11 +12,13 @@ export interface SpawnedPlacements {
 }
 
 /*
- * Per-role collision: everything walkable/blocking gets CL_PHYSICS on its
- * visible meshes; small, floating or purely decorative models get none.
- * Nothing in the scene is clickable, so CL_POINTER is off everywhere, and
- * invisibleMeshesCollisionMask stays 0 so hidden `_collider` helper meshes
- * don't register a second physics body.
+ * Primitive colliders: NO content model registers its GLB meshes as physics
+ * bodies — a 119k-triangle tomb set or a knight statue as a full-res physics
+ * mesh is pure waste. Every blocking prop gets ONE box primitive sized from
+ * MODEL_INFO (real measured bounds), as a child of the anchor so it inherits
+ * the placement rotation. Small, floating or purely decorative models get
+ * nothing. The merged room shells keep their mesh collider (one body per
+ * room, and doorway holes must stay walkable) — see rooms.ts.
  */
 const NO_COLLISION = new Set([
   'props/torch', // wall-mounted, above head height
@@ -27,7 +29,10 @@ const NO_COLLISION = new Set([
   'props/wall_flag',
   'furniture/carpet',
   'fx/brazier_flame', // fire
-  'creatures/ghost' // floats through the corridor; no gameplay interaction
+  'creatures/ghost', // floats through the corridor; no gameplay interaction
+  'props/armor_pickup', // spinning pickup showcase — decorative
+  'creatures/skeleton_hands', // floor FX in the prison
+  'creatures/skeleton' // inside a cage, unreachable
 ])
 
 export function spawnPlacements(placements: Placement[]): SpawnedPlacements {
@@ -52,9 +57,25 @@ export function spawnPlacements(placements: Placement[]): SpawnedPlacements {
     })
     GltfContainer.create(model, {
       src: modelSrc(placement),
-      visibleMeshesCollisionMask: NO_COLLISION.has(placement.model) ? ColliderLayer.CL_NONE : ColliderLayer.CL_PHYSICS,
+      visibleMeshesCollisionMask: ColliderLayer.CL_NONE,
       invisibleMeshesCollisionMask: ColliderLayer.CL_NONE
     })
+
+    // one box primitive per blocking prop, sized from measured bounds.
+    // Tiny models (scaled-down ornaments like the library globe) get nothing —
+    // nobody can meaningfully collide with a sub-0.75 m prop
+    const size = info.size
+    if (!NO_COLLISION.has(placement.model) && Math.max(size.x, size.y, size.z) >= 0.75) {
+      const box = engine.addEntity()
+      Transform.create(box, {
+        parent: anchor,
+        position: Vector3.create(0, size.y / 2, 0),
+        scale: Vector3.create(size.x, size.y, size.z)
+      })
+      MeshCollider.setBox(box, ColliderLayer.CL_PHYSICS)
+      entities.push(box)
+    }
+    // (globe & co: falls through — no collider)
 
     if (placement.animClip) {
       Animator.create(model, {
