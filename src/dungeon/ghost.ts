@@ -4,10 +4,9 @@ import { Vector3, Quaternion } from '@dcl/sdk/math'
 /**
  * Each quadrant's ghost patrols its corridor → boss chamber → corridor.
  *
- * Deliberately wasteful (fixed in the code-hygiene commit): the full waypoint
- * route is rebuilt and every vector/quaternion is freshly allocated ON EVERY
- * FRAME, generating steady garbage-collector pressure for work whose inputs
- * never change.
+ * Lesson: the route is built once from the quadrant offset, and the per-frame
+ * path uses scratch vectors/quaternions plus the allocation-free ToRef math
+ * variants. Same motion as the anti-pattern version, without the GC churn.
  */
 const SPEED = 2 // m/s
 
@@ -18,20 +17,26 @@ export function createGhostSystem(ghostAnchor: Entity) {
   const dz = spawn.z >= 64 ? 64 : 0
   let waypointIndex = 0
 
-  return function ghostSystem(dt: number) {
-    // rebuilt from scratch each frame — none of this ever changes
-    const route = [
-      Vector3.create(32 + dx, 1.2, 44 + dz),
-      Vector3.create(32 + dx, 1.6, 52 + dz),
-      Vector3.create(20 + dx, 2.0, 58 + dz),
-      Vector3.create(32 + dx, 2.4, 60 + dz),
-      Vector3.create(44 + dx, 2.0, 58 + dz),
-      Vector3.create(32 + dx, 1.6, 52 + dz)
-    ]
+  // route built once; never changes for this ghost
+  const route = [
+    Vector3.create(32 + dx, 1.2, 44 + dz),
+    Vector3.create(32 + dx, 1.6, 52 + dz),
+    Vector3.create(20 + dx, 2.0, 58 + dz),
+    Vector3.create(32 + dx, 2.4, 60 + dz),
+    Vector3.create(44 + dx, 2.0, 58 + dz),
+    Vector3.create(32 + dx, 1.6, 52 + dz)
+  ]
 
+  // reusable scratch objects — ToRef variants write into these instead of allocating
+  const toTarget = Vector3.Zero()
+  const step = Vector3.Zero()
+  const rotation = Quaternion.Identity()
+
+  return function ghostSystem(dt: number) {
     const transform = Transform.getMutable(ghostAnchor)
     const target = route[waypointIndex % route.length]
-    const toTarget = Vector3.subtract(target, transform.position)
+
+    Vector3.subtractToRef(target, transform.position, toTarget)
     const distance = Vector3.length(toTarget)
 
     if (distance < 0.25) {
@@ -39,8 +44,11 @@ export function createGhostSystem(ghostAnchor: Entity) {
       return
     }
 
-    const step = Vector3.scale(Vector3.normalize(toTarget), Math.min(SPEED * dt, distance))
-    transform.position = Vector3.add(transform.position, step)
-    transform.rotation = Quaternion.fromLookAt(transform.position, target)
+    Vector3.normalizeToRef(toTarget, toTarget)
+    Vector3.scaleToRef(toTarget, Math.min(SPEED * dt, distance), step)
+    Vector3.addToRef(transform.position, step, transform.position)
+
+    Quaternion.fromLookAtToRef(transform.position, target, undefined, rotation)
+    transform.rotation = rotation
   }
 }

@@ -12,7 +12,8 @@
     "assets:rebuild": "npm run assets:fetch && npm run assets:worsen && npm run assets:report",
     "upgrade-sdk": "npm install --save-dev @dcl/sdk@latest",
     "upgrade-sdk:next": "npm install --save-dev @dcl/sdk@next",
-    "assets:optimize": "node scripts/optimize.mjs"
+    "assets:optimize": "node scripts/optimize.mjs",
+    "assets:merge-shells": "node scripts/merge-shells.mjs"
   },
   "devDependencies": {
     "@dcl/js-runtime": "7.26.0",
