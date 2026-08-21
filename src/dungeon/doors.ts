@@ -1,4 +1,4 @@
-import { engine, Entity, Transform, GltfContainer } from '@dcl/sdk/ecs'
+import { engine, Entity, Transform, GltfContainer, ColliderLayer } from '@dcl/sdk/ecs'
 import { Vector3, Quaternion } from '@dcl/sdk/math'
 import { Placement, modelSrc } from './types'
 
@@ -49,8 +49,10 @@ export function createAutoDoors(layout: Placement[]) {
     })
     GltfContainer.create(hinge, {
       src: modelSrc({ model: 'shell/door', file: index + 1 } as Placement),
-      visibleMeshesCollisionMask: 3,
-      invisibleMeshesCollisionMask: 3
+      // physics only: the leaf must block when closed; it opens by proximity,
+      // not clicks, so pointer collision would be pure cost
+      visibleMeshesCollisionMask: ColliderLayer.CL_PHYSICS,
+      invisibleMeshesCollisionMask: ColliderLayer.CL_NONE
     })
 
     const normal = Vector3.rotate(Vector3.create(0, 0, 1), rotation)
