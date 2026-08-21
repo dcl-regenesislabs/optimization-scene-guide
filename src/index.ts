@@ -9,6 +9,7 @@ import { createBossHoards } from './dungeon/hoard'
 import { createAutoDoors, doorSystem } from './dungeon/doors'
 import { initViewMode, boomFollowSystem } from './dungeon/view-mode'
 import { setupUi } from './ui'
+import { hideAvatars } from './dungeon/no-avatars'
 
 export function main() {
   // Step 0 — the deliberately-unoptimized dungeon.
@@ -26,5 +27,6 @@ export function main() {
   initViewMode(dungeon.ceilings)
   engine.addSystem(boomFollowSystem)
 
+  hideAvatars()
   setupUi()
 }
