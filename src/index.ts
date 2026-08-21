@@ -1,20 +1,20 @@
 import { engine } from '@dcl/sdk/ecs'
 
 import { DUNGEON_LAYOUT } from './dungeon/layout'
-import { indexLayout, loadRoom, allRoomIds } from './dungeon/rooms'
+import { indexLayout, loadRoom } from './dungeon/rooms'
 import { cullingSystem } from './dungeon/culling'
 import { createAutoDoors, doorSystem } from './dungeon/doors'
 import { boomFollowSystem } from './dungeon/view-mode'
 import { setupUi } from './ui'
+import { visibleFrom } from './dungeon/room-graph'
 
 export function main() {
-  // Step 0 — the deliberately-unoptimized dungeon.
-  // Every room loads HERE, at scene start, no matter where the player is
-  // (anti-pattern #3). The room-scoped loaders just organize the spawn;
-  // later steps drive *when* each room loads.
+  // Step 09 — stream rooms on demand. Only the spawn room's 2-hop island
+  // is resident at start; the culling system loads/unloads islands as the
+  // player crosses doorways.
   indexLayout(DUNGEON_LAYOUT)
 
-  for (const roomId of allRoomIds()) {
+  for (const roomId of visibleFrom('sw/entrance')) {
     loadRoom(roomId)
   }
 

@@ -2,7 +2,7 @@ import ReactEcs, { Button, Label, ReactEcsRenderer, UiEntity } from '@dcl/sdk/re
 import { getViewMode, setViewMode, usesBoomCamera, zoomIn, zoomOut, ViewMode } from './dungeon/view-mode'
 
 
-const STEP_LABEL = 'Optimization Guide — V2: Geometry + Culling'
+const STEP_LABEL = 'Optimization Guide — V3: Streaming'
 
 const MODES: { id: ViewMode; label: string }[] = [
   { id: 'first', label: 'First person' },
