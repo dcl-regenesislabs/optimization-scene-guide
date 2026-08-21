@@ -7,12 +7,12 @@ the scene places many entities per file, so rendered totals are higher still.
 
 | Metric | Value |
 | --- | --- |
-| GLB files | 44 |
-| Total size on disk | 49 (limit 300) MB |
-| Triangles (one instance per file) | 319,104 (limit 640,000) |
-| Materials | 110 (limit 120) |
-| Texture images | **89** ⚠️ (limit 60) |
-| Estimated GPU texture memory | 471.8 MB |
+| GLB files | 111 |
+| Total size on disk | 55 (limit 300) MB |
+| Triangles (one instance per file) | **983,746** ⚠️ (limit 640,000) |
+| Materials | **177** ⚠️ (limit 120) |
+| Texture images | **156** ⚠️ (limit 60) |
+| Estimated GPU texture memory | 828.3 MB |
 
 ## Duplicate files (engine caches per src path — every copy is a separate download, decode and GPU upload)
 
@@ -35,6 +35,78 @@ the scene places many entities per file, so rendered totals are higher still.
 | furniture/tavern_tables.glb | 0.3 MB | 1 | 2,740 | 5,560 | 1 | 1 | 1024 | 5.3 MB |  |
 | furniture/weapon_rack_01.glb | 0.1 MB | 2 | 274 | 338 | 1 | 1 | 1024 | 5.3 MB |  |
 | fx/brazier_flame_01.glb | 0.2 MB | 1 | 216 | 632 | 1 | 2 | 1024 | 10.6 MB | 1 |
+| merged/ne_armory.glb | 0.1 MB | 2 | 10,698 | 18,810 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/ne_armory_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/ne_boss.glb | 0.1 MB | 2 | 28,784 | 53,600 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/ne_boss_ceiling.glb | 0.1 MB | 1 | 9,024 | 13,200 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/ne_corridor.glb | 0.2 MB | 4 | 9,212 | 16,550 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/ne_corridor_ceiling.glb | 0.1 MB | 1 | 3,008 | 4,400 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/ne_crypt.glb | 0.1 MB | 2 | 13,168 | 23,860 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/ne_crypt_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/ne_entrance.glb | 0.1 MB | 3 | 10,606 | 18,386 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/ne_entrance_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/ne_guardRoom.glb | 0.1 MB | 3 | 7,902 | 14,288 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/ne_guardRoom_ceiling.glb | 0.1 MB | 1 | 3,008 | 4,400 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/ne_library.glb | 0.1 MB | 3 | 13,004 | 25,682 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/ne_library_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/ne_prison.glb | 0.1 MB | 2 | 9,194 | 16,610 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/ne_prison_ceiling.glb | 0.1 MB | 1 | 3,760 | 5,500 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/ne_vault.glb | 0.1 MB | 3 | 13,122 | 23,648 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/ne_vault_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/nw_armory.glb | 0.1 MB | 2 | 10,698 | 18,810 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/nw_armory_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/nw_boss.glb | 0.1 MB | 2 | 28,784 | 53,600 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/nw_boss_ceiling.glb | 0.1 MB | 1 | 9,024 | 13,200 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/nw_corridor.glb | 0.2 MB | 4 | 9,212 | 16,550 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/nw_corridor_ceiling.glb | 0.1 MB | 1 | 3,008 | 4,400 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/nw_crypt.glb | 0.1 MB | 3 | 13,122 | 23,648 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/nw_crypt_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/nw_entrance.glb | 0.1 MB | 3 | 10,606 | 18,386 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/nw_entrance_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/nw_guardRoom.glb | 0.1 MB | 3 | 9,878 | 18,328 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/nw_guardRoom_ceiling.glb | 0.1 MB | 1 | 3,008 | 4,400 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/nw_library.glb | 0.1 MB | 3 | 14,980 | 29,722 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/nw_library_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/nw_prison.glb | 0.1 MB | 2 | 9,194 | 16,610 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/nw_prison_ceiling.glb | 0.1 MB | 1 | 3,760 | 5,500 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/nw_vault.glb | 0.1 MB | 3 | 15,098 | 27,688 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/nw_vault_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/se_armory.glb | 0.1 MB | 2 | 10,698 | 18,810 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/se_armory_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/se_boss.glb | 0.1 MB | 3 | 28,738 | 53,388 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/se_boss_ceiling.glb | 0.1 MB | 1 | 9,024 | 13,200 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/se_corridor.glb | 0.2 MB | 4 | 9,212 | 16,550 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/se_corridor_ceiling.glb | 0.1 MB | 1 | 3,008 | 4,400 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/se_crypt.glb | 0.1 MB | 2 | 13,168 | 23,860 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/se_crypt_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/se_entrance.glb | 0.1 MB | 3 | 14,064 | 25,456 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/se_entrance_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/se_guardRoom.glb | 0.1 MB | 3 | 8,890 | 16,308 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/se_guardRoom_ceiling.glb | 0.1 MB | 1 | 3,008 | 4,400 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/se_library.glb | 0.1 MB | 3 | 13,004 | 25,682 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/se_library_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/se_prison.glb | 0.1 MB | 2 | 10,676 | 19,640 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/se_prison_ceiling.glb | 0.1 MB | 1 | 3,760 | 5,500 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/se_vault.glb | 0.1 MB | 3 | 13,122 | 23,648 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/se_vault_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/sw_armory.glb | 0.1 MB | 2 | 10,698 | 18,810 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/sw_armory_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/sw_boss.glb | 0.1 MB | 3 | 28,738 | 53,388 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/sw_boss_ceiling.glb | 0.1 MB | 1 | 9,024 | 13,200 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/sw_corridor.glb | 0.2 MB | 4 | 9,212 | 16,550 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/sw_corridor_ceiling.glb | 0.1 MB | 1 | 3,008 | 4,400 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/sw_crypt.glb | 0.1 MB | 3 | 13,122 | 23,648 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/sw_crypt_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/sw_entrance.glb | 0.1 MB | 3 | 14,064 | 25,456 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/sw_entrance_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/sw_guardRoom.glb | 0.1 MB | 3 | 10,866 | 20,348 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/sw_guardRoom_ceiling.glb | 0.1 MB | 1 | 3,008 | 4,400 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/sw_library.glb | 0.1 MB | 3 | 14,980 | 29,722 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/sw_library_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/sw_prison.glb | 0.1 MB | 2 | 10,676 | 19,640 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/sw_prison_ceiling.glb | 0.1 MB | 1 | 3,760 | 5,500 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/sw_vault.glb | 0.1 MB | 3 | 15,098 | 27,688 | 1 | 1 | 1024 | 5.3 MB |  |
+| merged/sw_vault_ceiling.glb | 0.1 MB | 1 | 5,264 | 7,700 | 1 | 1 | 1024 | 5.3 MB |  |
 | props/anvil.glb | 0.1 MB | 2 | 322 | 610 | 2 | 1 | 1024 | 5.3 MB |  |
 | props/armor_pickup.glb | 0.1 MB | 1 | 516 | 416 | 1 | 1 | 1024 | 5.3 MB | 1 |
 | props/barrel_01.glb | 0.1 MB | 2 | 2,880 | 2,356 | 1 | 1 | 1024 | 5.3 MB |  |
@@ -57,12 +129,7 @@ the scene places many entities per file, so rendered totals are higher still.
 | props/tombs.glb | 6.8 MB | 3 | 119,393 | 161,341 | 3 | 2 | 1024 | 10.6 MB |  |
 | props/torch_01.glb | 0.1 MB | 2 | 232 | 531 | 2 | 1 | 1024 | 5.3 MB | 1 |
 | props/wall_flag_01.glb | 0.7 MB | 2 | 200 | 132 | 1 | 1 | 1024 | 5.3 MB | 1 |
-| shell/arch_01.glb | 0.1 MB | 1 | 724 | 1,449 | 1 | 1 | 1024 | 5.3 MB |  |
 | shell/door_01.glb | 0.1 MB | 1 | 620 | 638 | 1 | 1 | 1024 | 5.3 MB |  |
-| shell/doorway_open_01.glb | 0.1 MB | 1 | 448 | 798 | 1 | 1 | 1024 | 5.3 MB |  |
-| shell/floor_stone_01.glb | 0.1 MB | 1 | 188 | 275 | 1 | 1 | 1024 | 5.3 MB |  |
-| shell/floor_wood_01.glb | 0.1 MB | 1 | 272 | 528 | 1 | 1 | 1024 | 5.3 MB |  |
-| shell/wall_01.glb | 0.1 MB | 1 | 494 | 1,010 | 1 | 1 | 1024 | 5.3 MB |  |
 | structure/cell_door_01.glb | 0.1 MB | 2 | 224 | 460 | 1 | 1 | 1024 | 5.3 MB | 3 |
 | structure/library_door.glb | 0.4 MB | 1 | 2,306 | 4,578 | 2 | 2 | 1024 | 10.6 MB |  |
 | structure/pillar_01.glb | 0.1 MB | 2 | 598 | 1,606 | 2 | 1 | 1024 | 5.3 MB |  |

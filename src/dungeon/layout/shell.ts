@@ -18,7 +18,7 @@ const WALL_H = 4
 
 const rect = (c0: number, r0: number, c1: number, r1: number) => ({ c0, r0, c1, r1 })
 
-const ROOM_DEFS: Record<string, { cells: { c0: number; r0: number; c1: number; r1: number }; courses: number; floor: string }> = {
+export const ROOM_DEFS: Record<string, { cells: { c0: number; r0: number; c1: number; r1: number }; courses: number; floor: string }> = {
   guardRoom: { cells: rect(0, 0, 3, 3), courses: 1, floor: 'shell/floor_stone' },
   entrance: { cells: rect(4, 0, 10, 3), courses: 1, floor: 'shell/floor_stone' },
   prison: { cells: rect(11, 0, 15, 3), courses: 1, floor: 'shell/floor_stone' },
