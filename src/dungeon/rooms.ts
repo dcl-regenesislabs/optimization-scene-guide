@@ -56,8 +56,11 @@ export function loadRoom(id: RoomId): RoomHandle {
   Transform.create(shell, {})
   GltfContainer.create(shell, {
     src: 'assets/Models/merged/' + id.replace('/', '_') + '.glb',
-    visibleMeshesCollisionMask: ColliderLayer.CL_PHYSICS,
-    invisibleMeshesCollisionMask: ColliderLayer.CL_NONE
+    // collision lives ONLY on the GLB's `_collider` node: one precalculated
+    // trimesh per room (floor slab + run-merged wall boxes + doorway jambs),
+    // instead of one trimesh body per tile instance (~46 per room)
+    visibleMeshesCollisionMask: ColliderLayer.CL_NONE,
+    invisibleMeshesCollisionMask: ColliderLayer.CL_PHYSICS
   })
 
   const ceiling = engine.addEntity()
