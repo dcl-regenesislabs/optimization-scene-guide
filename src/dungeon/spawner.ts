@@ -1,32 +1,41 @@
-import { engine, Entity, Transform, GltfContainer, Animator } from '@dcl/sdk/ecs'
+import { engine, Entity, Transform, GltfContainer, Animator, ColliderLayer } from '@dcl/sdk/ecs'
 import { Vector3, Quaternion } from '@dcl/sdk/math'
 import { MODEL_INFO, Placement, modelSrc } from './types'
 
-export interface SpawnedDungeon {
-  anchors: Entity[]
-  /** the patrolling ghosts' anchors (one per quadrant), moved by the ghost systems */
-  ghostAnchors: Entity[]
+export interface SpawnedPlacements {
+  /** every entity spawned (anchors + models), for teardown */
+  entities: Entity[]
   /** ceiling tile model entities (hidden by the top-down view toggle) */
   ceilings: Entity[]
+  /** patrolling ghosts' anchors, moved by the ghost systems */
+  ghostAnchors: Entity[]
 }
 
-/**
- * Anti-pattern #3: instantiate every placement of every room, immediately,
- * at scene start. No distance checks, no triggers, no preloading — the crypt's
- * 119k-triangle tomb set is resident before the player takes a step.
- *
- * Anti-pattern #2: every model — decorative bones included — gets FULL
- * collision on both visible and invisible meshes (3 = physics + pointer).
- * The two 100k+-triangle prop sets become physics bodies at full resolution,
- * and models that ship hidden `_collider` helper meshes get those registered
- * a second time.
+/*
+ * Per-role collision: everything walkable/blocking gets CL_PHYSICS on its
+ * visible meshes; small, floating or purely decorative models get none.
+ * Nothing in the scene is clickable, so CL_POINTER is off everywhere, and
+ * invisibleMeshesCollisionMask stays 0 so hidden `_collider` helper meshes
+ * don't register a second physics body.
  */
-export function spawnDungeon(layout: Placement[]): SpawnedDungeon {
-  const anchors: Entity[] = []
+const NO_COLLISION = new Set([
+  'props/torch', // wall-mounted, above head height
+  'props/sword', // floor litter
+  'props/shield',
+  'props/bones_skull',
+  'props/glow_skull',
+  'props/wall_flag',
+  'furniture/carpet',
+  'fx/brazier_flame', // fire
+  'creatures/ghost' // floats through the corridor; no gameplay interaction
+])
+
+export function spawnPlacements(placements: Placement[]): SpawnedPlacements {
+  const entities: Entity[] = []
   const ceilings: Entity[] = []
   const ghostAnchors: Entity[] = []
 
-  for (const placement of layout) {
+  for (const placement of placements) {
     const info = MODEL_INFO[placement.model]
 
     const anchor = engine.addEntity()
@@ -43,8 +52,8 @@ export function spawnDungeon(layout: Placement[]): SpawnedDungeon {
     })
     GltfContainer.create(model, {
       src: modelSrc(placement),
-      visibleMeshesCollisionMask: 3,
-      invisibleMeshesCollisionMask: 3
+      visibleMeshesCollisionMask: NO_COLLISION.has(placement.model) ? ColliderLayer.CL_NONE : ColliderLayer.CL_PHYSICS,
+      invisibleMeshesCollisionMask: ColliderLayer.CL_NONE
     })
 
     if (placement.animClip) {
@@ -56,8 +65,9 @@ export function spawnDungeon(layout: Placement[]): SpawnedDungeon {
     if (placement.model === 'creatures/ghost') ghostAnchors.push(anchor)
     // ceiling tiles are floor tiles flipped 180° around X
     if ((placement.rotationX ?? 0) !== 0) ceilings.push(model)
-    anchors.push(anchor)
+    // anchors only: models are children, removeEntityWithChildren takes care of them
+    entities.push(anchor)
   }
 
-  return { anchors, ghostAnchors, ceilings }
+  return { entities, ceilings, ghostAnchors }
 }

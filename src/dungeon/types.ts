@@ -104,7 +104,7 @@ export interface ModelInfo {
   offset: Vec3
   /** world-space size after scaling, for reference while authoring layouts */
   size: Vec3
-  /** how many duplicated files exist on disk (<key>_01..NN.glb); 0 = single file */
+  /** file naming: >0 means `<key>_01.glb` (legacy duplicated-set count), 0 = `<key>.glb` */
   files: number
 }
 
@@ -157,11 +157,14 @@ export const MODEL_INFO: Record<string, ModelInfo> = {
   'creatures/skeleton': { scale: 1, offset: { x: 0, y: 0, z: 0 }, size: { x: 1.8, y: 1.9, z: 0.4 }, files: 0 }
 }
 
-/** Resolve a Placement to its GLB path on disk. */
+/**
+ * Resolve a Placement to its GLB path on disk.
+ * Since the dedup step there is exactly ONE file per model (`_01` for the
+ * formerly-duplicated sets); the engine caches per src path, so every
+ * placement of a model now shares one download, decode and GPU upload.
+ */
 export function modelSrc(p: Placement): string {
   const info = MODEL_INFO[p.model]
   if (info.files === 0) return `assets/Models/${p.model}.glb`
-  const index = ((p.file ?? 1) - 1) % info.files
-  const suffix = String(index + 1).padStart(2, '0')
-  return `assets/Models/${p.model}_${suffix}.glb`
+  return `assets/Models/${p.model}_01.glb`
 }

@@ -252,8 +252,8 @@ function replicate(content: BasePlacement[], quadrant: Quadrant, quadrantIndex: 
     ...p,
     room: `${quadrant.id}/${p.room}` as RoomId,
     position: { x: p.position.x + quadrant.dx, y: p.position.y, z: p.position.z + quadrant.dz },
-    // shift which duplicated file each placement uses so the quadrants
-    // don't pick byte-identical copies (modelSrc wraps by file count)
+    // file no longer selects a duplicated copy (they were deduplicated away);
+    // kept so the layout data stays stable across the guide's steps
     file: p.file !== undefined ? p.file + quadrantIndex : undefined
   }))
 }
